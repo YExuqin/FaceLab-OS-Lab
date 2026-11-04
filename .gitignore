@@ -1,0 +1,15 @@
+.gradle/
+**/build/
+local.properties
+.idea/
+*.iml
+*.jks
+*.keystore
+tools/.cache/
+tools/.venv/
+tools/__pycache__/
+app/src/main/assets/models/*.onnx
+evidence/device/
+*.swp
+*.swo
+*~

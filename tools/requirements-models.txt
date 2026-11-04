@@ -1,0 +1,6 @@
+# PyTorch/torchvision matching pair must already be installed (CPU is sufficient).
+timm==0.9.16
+onnx==1.17.0
+onnxruntime==1.19.2; python_version < '3.10'
+onnxruntime==1.22.0; python_version >= '3.10'
+numpy<2
