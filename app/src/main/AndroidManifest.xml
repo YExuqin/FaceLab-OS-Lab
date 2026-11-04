@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.front" android:required="true" />
     <application android:allowBackup="false" android:label="FaceLab · 端侧人脸实验"
+        android:icon="@drawable/ic_facelab" android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:theme="@style/AppTheme" android:supportsRtl="true">
         <activity android:name=".ui.MainActivity" android:exported="true">
             <intent-filter>

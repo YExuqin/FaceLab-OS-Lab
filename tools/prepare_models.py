@@ -22,6 +22,10 @@ ASSETS = ROOT / "app/src/main/assets/models"
 MANIFEST = ROOT / "models-manifest.json"
 EDGE_REV = "ba955538e06a03249ce4f6a3217a1031b44b631f"
 SOURCES = []
+LOCKED_SOURCES = {
+    item["file"]: item["sha256"]
+    for item in (json.loads(MANIFEST.read_text(encoding="utf-8"))["upstream"] if MANIFEST.exists() else [])
+}
 TLS = ssl.create_default_context()
 if sys.platform == "win32":
     # Conda Python may omit the Windows root store from its bundled CA file.
@@ -47,7 +51,10 @@ def fetch(relative, url):
                     raise
                 print(type(error).__name__, "retry", flush=True)
                 time.sleep(2 + attempt)
-    SOURCES.append({"file": relative, "url": url, "bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if relative in LOCKED_SOURCES and digest != LOCKED_SOURCES[relative]:
+        raise ValueError(f"Upstream hash changed for {relative}; inspect source before updating the manifest")
+    SOURCES.append({"file": relative, "url": url, "bytes": path.stat().st_size, "sha256": digest})
     return path
 
 
