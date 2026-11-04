@@ -1,0 +1,22 @@
+{
+  "report": {
+    "sha256": "7f327a65dff156e681c2e10fd4cd0ff927e106b133b249010e6d3ba5f392c011",
+    "pages": 11,
+    "body_pages": 10,
+    "figures": 3,
+    "editable_equations": 3,
+    "editable_code_blocks": 4,
+    "teacher": "张凤运",
+    "teacher_centered_merged_span": 3
+  },
+  "presentation": {
+    "sha256": "22b09dd5305b6f434dd68ebcb084072ffc0ec88f55eeb71d7fbb34785d494c08",
+    "slides": 18,
+    "native_charts": 3,
+    "embedded_chart_workbooks": 3,
+    "native_tables": 8,
+    "speaker_note_parts": 18
+  },
+  "previous_four_reports_match_recorded_hashes": true,
+  "pending_device_results_marked": true
+}

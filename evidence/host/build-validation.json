@@ -1,0 +1,155 @@
+{
+  "scope": "Computer-side build and validation only",
+  "build": {
+    "gradle": "8.9",
+    "agp": "8.7.3",
+    "jdk": "17.0.11",
+    "compile_sdk": 35,
+    "min_sdk": 26,
+    "tasks": [
+      "assembleDebug",
+      "testDebugUnitTest",
+      "lintDebug",
+      "assembleDebugAndroidTest"
+    ],
+    "passed": true,
+    "log": "android-build.txt"
+  },
+  "java_tests": {
+    "count": 14,
+    "failures": 0,
+    "errors": 0,
+    "report": "core-tests.xml"
+  },
+  "python_statistic_tests": {
+    "count": 2,
+    "passed": true,
+    "command": "python -m unittest discover -s tools -p test_analysis.py -v"
+  },
+  "python_sources_parse_as": "3.9+",
+  "lint": {
+    "issues": 0,
+    "report": "android-lint.txt"
+  },
+  "host_timing_rows": 1350,
+  "android_instrumentation": {
+    "compiled": true,
+    "executed": false,
+    "reason": "No Android device connected; user requested computer-side delivery first"
+  },
+  "source_assets_byte_identical_to_build": [
+    {
+      "file": "app/src/main/AndroidManifest.xml",
+      "sha256": "0fed88d38a60cb10dc023c41dde83d9657e0c1a12f0a8dfaf45771a167b5e0e8"
+    },
+    {
+      "file": "app/src/androidTest/java/edu/swu/facelab/DeviceSmokeTest.java",
+      "sha256": "541129bdff93312c19bb3bec3e98c26ecab40f2492b2be436c4be5645b38d92e"
+    },
+    {
+      "file": "app/src/main/assets/models/edgeface_xxs.onnx",
+      "sha256": "238f9a2c3b0758e4d504980fbf8f1fcd6a9f1a78460688175dd4229e7a006bc8"
+    },
+    {
+      "file": "app/src/main/assets/models/edgeface_xxs_int8.onnx",
+      "sha256": "9ecdb68951dffef6beee1a8998e1f0222eebfe3a06180d8ffb4ed47cad2897be"
+    },
+    {
+      "file": "app/src/main/assets/models/manifest.json",
+      "sha256": "63f2286cbaf417ca17a1a5f970dcf597f5b7f55384e0c096cf3a2b6f9e1076f8"
+    },
+    {
+      "file": "app/src/main/assets/models/minifasnet_v2.onnx",
+      "sha256": "3da50d2edbe18caf30a12a962728b238bedfecf92fabc4f14f44902b352bd060"
+    },
+    {
+      "file": "app/src/main/assets/models/scrfd_500m.onnx",
+      "sha256": "5e4447f50245bbd7966bd6c0fa52938c61474a04ec7def48753668a9d8b4ea3a"
+    },
+    {
+      "file": "app/src/main/java/edu/swu/facelab/camera/FrameConverter.java",
+      "sha256": "cba390673ca83c6f5054c50da6465f8d66c22cd7a312284a72c8d1544372d1f9"
+    },
+    {
+      "file": "app/src/main/java/edu/swu/facelab/core/AdmissionGate.java",
+      "sha256": "bb6c3504ddbe5c6e893d6ce46dd6bc7af0ce0768ea0b726935543b0a45cb3817"
+    },
+    {
+      "file": "app/src/main/java/edu/swu/facelab/core/Geometry.java",
+      "sha256": "a67a69365571f08f64ff16c05a8a6df70fe798c499450fe94e2f9c19b8a3db06"
+    },
+    {
+      "file": "app/src/main/java/edu/swu/facelab/core/LiveWindow.java",
+      "sha256": "b753c450e89c81fe23ce234e148eb7c64517f6d0e4db80c7ffe6a5e79f377c0a"
+    },
+    {
+      "file": "app/src/main/java/edu/swu/facelab/core/RunConfig.java",
+      "sha256": "4b59519ca5977fac6ae6b54b5827b40968d132b0b2c7b9ff4cbcf08f458ea315"
+    },
+    {
+      "file": "app/src/main/java/edu/swu/facelab/ipc/InferenceClient.java",
+      "sha256": "bcd67d3dbe882f73900ca5e29c14ae6f7772cccb33c11ccdad81ce3f2caffb08"
+    },
+    {
+      "file": "app/src/main/java/edu/swu/facelab/ipc/InferenceService.java",
+      "sha256": "e8e1c88030d09a8788ba28b1bdfd2e8d7ff77e60327af919d0372115ae88d270"
+    },
+    {
+      "file": "app/src/main/java/edu/swu/facelab/ipc/Protocol.java",
+      "sha256": "d97adeb2d5f9f4d64039c0c9dac736b5c9c01a29a95d11bb8b6a262ca5a750ff"
+    },
+    {
+      "file": "app/src/main/java/edu/swu/facelab/model/FaceEngine.java",
+      "sha256": "2eb7181fe5e3de2b50ca11e1d6374611a2970b3df4a8004b7bf3545f44ebaed4"
+    },
+    {
+      "file": "app/src/main/java/edu/swu/facelab/storage/TemplateStore.java",
+      "sha256": "c298fdd4d089be3f68f95ec8d06f200cf950b707d75f60f37a480a6104c9141c"
+    },
+    {
+      "file": "app/src/main/java/edu/swu/facelab/telemetry/EventLog.java",
+      "sha256": "d4800c52e456ab2755a4d5c51433f5d207d7c45f41c685e4c683426c9377c1fa"
+    },
+    {
+      "file": "app/src/main/java/edu/swu/facelab/ui/FaceOverlay.java",
+      "sha256": "c7040f1d1c36aa961f5f1a5868ff1690fe81e938a6ced63a07c77e0e6f552a57"
+    },
+    {
+      "file": "app/src/main/java/edu/swu/facelab/ui/LatencyChart.java",
+      "sha256": "114420423641d9e546421b572ce79fd07845609e358687ed646253b2db376b68"
+    },
+    {
+      "file": "app/src/main/java/edu/swu/facelab/ui/MainActivity.java",
+      "sha256": "d52ea8787b9bacac6f51994a25812f81cf04c470cf39b1352e8dd53b8b015bfc"
+    },
+    {
+      "file": "app/src/main/res/drawable/ic_facelab.xml",
+      "sha256": "889621ee6e49ccd6d59782948624ec91ce1b991aa65e67c947e6330211d35528"
+    },
+    {
+      "file": "app/src/main/res/values/styles.xml",
+      "sha256": "68cf6edce670a172044c5c476e9af2defde6485b8f9d907af538baeab9f58fb5"
+    },
+    {
+      "file": "app/src/main/res/xml/backup_rules.xml",
+      "sha256": "6235c99aeedc4702f2738276dfe65a70523cfd7f8796e29f7054b5b332135f2d"
+    },
+    {
+      "file": "app/src/main/res/xml/data_extraction_rules.xml",
+      "sha256": "5e705510442948865cc1164c3bb78d4e3d2ed109f6a0a6cb512aa75786a11522"
+    },
+    {
+      "file": "app/src/test/java/edu/swu/facelab/core/CoreTest.java",
+      "sha256": "53626371444716be978f3e637fda993a5c03636ff34d24f68f8edbcf483d091f"
+    }
+  ],
+  "apk": "apk-validation.json",
+  "pending": [
+    "Physical installation and three-model native runtime",
+    "Front camera rotation/mirror and lifecycle",
+    "Consenting live, print, screen-photo and screen-video scenarios",
+    "Repeated device process/thread/backpressure comparisons",
+    "Service failure recovery and Perfetto trace",
+    "Device-specific threshold calibration"
+  ]
+}

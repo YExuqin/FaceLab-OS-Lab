@@ -1,0 +1,152 @@
+{
+  "scope": "APK structure, signature, alignment and exact bundled model assets; installation not performed",
+  "apk": "C:\\Users\\Administrator\\Documents\\Codex\\2026-10-27\\d\\outputs\\操作系统综合实验\\FaceLab-debug.apk",
+  "bytes": 91101493,
+  "sha256": "fed93d4adddd37e6eb7c556d2785611de98522705abd641a45603b786fe31b3f",
+  "checks": {
+    "signature": {
+      "returncode": 0,
+      "stdout": "Signer #1 certificate DN: C=US, O=Android, CN=Android Debug\r\nSigner #1 certificate SHA-256 digest: 200566c4bcd738554d34e382e595a6cac0f88320bf27c1b5022e8803f1d47b96\r\nSigner #1 certificate SHA-1 digest: a888629bb2e16b77da8ce3f6e5bc28038e74d77a\r\nSigner #1 certificate MD5 digest: e8d90b50312cb13f584e46e86401c6e0\r\n",
+      "stderr": ""
+    },
+    "zip_alignment_16k": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "badging": {
+      "returncode": 0,
+      "stdout": "package: name='edu.swu.facelab' versionCode='1' versionName='1.0.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\r\nsdkVersion:'26'\r\ntargetSdkVersion:'35'\r\nuses-permission: name='android.permission.CAMERA'\r\nuses-permission: name='edu.swu.facelab.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'\r\napplication-label:'FaceLab · 端侧人脸实验'\r\napplication-label-af:'FaceLab · 端侧人脸实验'\r\napplication-label-am:'FaceLab · 端侧人脸实验'\r\napplication-label-ar:'FaceLab · 端侧人脸实验'\r\napplication-label-as:'FaceLab · 端侧人脸实验'\r\napplication-label-az:'FaceLab · 端侧人脸实验'\r\napplication-label-be:'FaceLab · 端侧人脸实验'\r\napplication-label-bg:'FaceLab · 端侧人脸实验'\r\napplication-label-bn:'FaceLab · 端侧人脸实验'\r\napplication-label-bs:'FaceLab · 端侧人脸实验'\r\napplication-label-ca:'FaceLab · 端侧人脸实验'\r\napplication-label-cs:'FaceLab · 端侧人脸实验'\r\napplication-label-da:'FaceLab · 端侧人脸实验'\r\napplication-label-de:'FaceLab · 端侧人脸实验'\r\napplication-label-el:'FaceLab · 端侧人脸实验'\r\napplication-label-en-AU:'FaceLab · 端侧人脸实验'\r\napplication-label-en-CA:'FaceLab · 端侧人脸实验'\r\napplication-label-en-GB:'FaceLab · 端侧人脸实验'\r\napplication-label-en-IN:'FaceLab · 端侧人脸实验'\r\napplication-label-en-XC:'FaceLab · 端侧人脸实验'\r\napplication-label-es:'FaceLab · 端侧人脸实验'\r\napplication-label-es-US:'FaceLab · 端侧人脸实验'\r\napplication-label-et:'FaceLab · 端侧人脸实验'\r\napplication-label-eu:'FaceLab · 端侧人脸实验'\r\napplication-label-fa:'FaceLab · 端侧人脸实验'\r\napplication-label-fi:'FaceLab · 端侧人脸实验'\r\napplication-label-fr:'FaceLab · 端侧人脸实验'\r\napplication-label-fr-CA:'FaceLab · 端侧人脸实验'\r\napplication-label-gl:'FaceLab · 端侧人脸实验'\r\napplication-label-gu:'FaceLab · 端侧人脸实验'\r\napplication-label-hi:'FaceLab · 端侧人脸实验'\r\napplication-label-hr:'FaceLab · 端侧人脸实验'\r\napplication-label-hu:'FaceLab · 端侧人脸实验'\r\napplication-label-hy:'FaceLab · 端侧人脸实验'\r\napplication-label-in:'FaceLab · 端侧人脸实验'\r\napplication-label-is:'FaceLab · 端侧人脸实验'\r\napplication-label-it:'FaceLab · 端侧人脸实验'\r\napplication-label-iw:'FaceLab · 端侧人脸实验'\r\napplication-label-ja:'FaceLab · 端侧人脸实验'\r\napplication-label-ka:'FaceLab · 端侧人脸实验'\r\napplication-label-kk:'FaceLab · 端侧人脸实验'\r\napplication-label-km:'FaceLab · 端侧人脸实验'\r\napplication-label-kn:'FaceLab · 端侧人脸实验'\r\napplication-label-ko:'FaceLab · 端侧人脸实验'\r\napplication-label-ky:'FaceLab · 端侧人脸实验'\r\napplication-label-lo:'FaceLab · 端侧人脸实验'\r\napplication-label-lt:'FaceLab · 端侧人脸实验'\r\napplication-label-lv:'FaceLab · 端侧人脸实验'\r\napplication-label-mk:'FaceLab · 端侧人脸实验'\r\napplication-label-ml:'FaceLab · 端侧人脸实验'\r\napplication-label-mn:'FaceLab · 端侧人脸实验'\r\napplication-label-mr:'FaceLab · 端侧人脸实验'\r\napplication-label-ms:'FaceLab · 端侧人脸实验'\r\napplication-label-my:'FaceLab · 端侧人脸实验'\r\napplication-label-nb:'FaceLab · 端侧人脸实验'\r\napplication-label-ne:'FaceLab · 端侧人脸实验'\r\napplication-label-nl:'FaceLab · 端侧人脸实验'\r\napplication-label-or:'FaceLab · 端侧人脸实验'\r\napplication-label-pa:'FaceLab · 端侧人脸实验'\r\napplication-label-pl:'FaceLab · 端侧人脸实验'\r\napplication-label-pt:'FaceLab · 端侧人脸实验'\r\napplication-label-pt-BR:'FaceLab · 端侧人脸实验'\r\napplication-label-pt-PT:'FaceLab · 端侧人脸实验'\r\napplication-label-ro:'FaceLab · 端侧人脸实验'\r\napplication-label-ru:'FaceLab · 端侧人脸实验'\r\napplication-label-si:'FaceLab · 端侧人脸实验'\r\napplication-label-sk:'FaceLab · 端侧人脸实验'\r\napplication-label-sl:'FaceLab · 端侧人脸实验'\r\napplication-label-sq:'FaceLab · 端侧人脸实验'\r\napplication-label-sr:'FaceLab · 端侧人脸实验'\r\napplication-label-sr-Latn:'FaceLab · 端侧人脸实验'\r\napplication-label-sv:'FaceLab · 端侧人脸实验'\r\napplication-label-sw:'FaceLab · 端侧人脸实验'\r\napplication-label-ta:'FaceLab · 端侧人脸实验'\r\napplication-label-te:'FaceLab · 端侧人脸实验'\r\napplication-label-th:'FaceLab · 端侧人脸实验'\r\napplication-label-tl:'FaceLab · 端侧人脸实验'\r\napplication-label-tr:'FaceLab · 端侧人脸实验'\r\napplication-label-uk:'FaceLab · 端侧人脸实验'\r\napplication-label-ur:'FaceLab · 端侧人脸实验'\r\napplication-label-uz:'FaceLab · 端侧人脸实验'\r\napplication-label-vi:'FaceLab · 端侧人脸实验'\r\napplication-label-zh-CN:'FaceLab · 端侧人脸实验'\r\napplication-label-zh-HK:'FaceLab · 端侧人脸实验'\r\napplication-label-zh-TW:'FaceLab · 端侧人脸实验'\r\napplication-label-zu:'FaceLab · 端侧人脸实验'\r\napplication-icon-120:'res/drawable/ic_facelab.xml'\r\napplication-icon-160:'res/drawable/ic_facelab.xml'\r\napplication-icon-240:'res/drawable/ic_facelab.xml'\r\napplication-icon-320:'res/drawable/ic_facelab.xml'\r\napplication-icon-480:'res/drawable/ic_facelab.xml'\r\napplication-icon-640:'res/drawable/ic_facelab.xml'\r\napplication-icon-65534:'res/drawable/ic_facelab.xml'\r\napplication: label='FaceLab · 端侧人脸实验' icon='res/drawable/ic_facelab.xml'\r\napplication-debuggable\r\nlaunchable-activity: name='edu.swu.facelab.ui.MainActivity'  label='' icon=''\r\nfeature-group: label=''\r\n  uses-feature-not-required: name='android.hardware.camera'\r\n  uses-feature: name='android.hardware.camera.front'\r\n  uses-feature: name='android.hardware.faketouch'\r\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\r\nmain\r\nother-receivers\r\nother-services\r\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\r\nsupports-any-density: 'true'\r\nlocales: '--_--' 'af' 'am' 'ar' 'as' 'az' 'be' 'bg' 'bn' 'bs' 'ca' 'cs' 'da' 'de' 'el' 'en-AU' 'en-CA' 'en-GB' 'en-IN' 'en-XC' 'es' 'es-US' 'et' 'eu' 'fa' 'fi' 'fr' 'fr-CA' 'gl' 'gu' 'hi' 'hr' 'hu' 'hy' 'in' 'is' 'it' 'iw' 'ja' 'ka' 'kk' 'km' 'kn' 'ko' 'ky' 'lo' 'lt' 'lv' 'mk' 'ml' 'mn' 'mr' 'ms' 'my' 'nb' 'ne' 'nl' 'or' 'pa' 'pl' 'pt' 'pt-BR' 'pt-PT' 'ro' 'ru' 'si' 'sk' 'sl' 'sq' 'sr' 'sr-Latn' 'sv' 'sw' 'ta' 'te' 'th' 'tl' 'tr' 'uk' 'ur' 'uz' 'vi' 'zh-CN' 'zh-HK' 'zh-TW' 'zu'\r\ndensities: '120' '160' '240' '320' '480' '640' '65534'\r\nnative-code: 'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'\r\n",
+      "stderr": ""
+    },
+    "permissions": {
+      "returncode": 0,
+      "stdout": "package: edu.swu.facelab\r\nuses-permission: name='android.permission.CAMERA'\r\npermission: edu.swu.facelab.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION\r\nuses-permission: name='edu.swu.facelab.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'\r\n",
+      "stderr": ""
+    }
+  },
+  "native_libraries": [
+    {
+      "file": "lib/arm64-v8a/libimage_processing_util_jni.so",
+      "load_segment_alignment": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "lib/arm64-v8a/libonnxruntime.so",
+      "load_segment_alignment": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "lib/arm64-v8a/libonnxruntime4j_jni.so",
+      "load_segment_alignment": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "lib/arm64-v8a/libsurface_util_jni.so",
+      "load_segment_alignment": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "lib/armeabi-v7a/libimage_processing_util_jni.so",
+      "load_segment_alignment": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "lib/armeabi-v7a/libonnxruntime.so",
+      "load_segment_alignment": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "lib/armeabi-v7a/libonnxruntime4j_jni.so",
+      "load_segment_alignment": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "file": "lib/armeabi-v7a/libsurface_util_jni.so",
+      "load_segment_alignment": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "lib/x86/libimage_processing_util_jni.so",
+      "load_segment_alignment": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "lib/x86/libonnxruntime.so",
+      "load_segment_alignment": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "lib/x86/libonnxruntime4j_jni.so",
+      "load_segment_alignment": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "file": "lib/x86/libsurface_util_jni.so",
+      "load_segment_alignment": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "lib/x86_64/libimage_processing_util_jni.so",
+      "load_segment_alignment": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "lib/x86_64/libonnxruntime.so",
+      "load_segment_alignment": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "lib/x86_64/libonnxruntime4j_jni.so",
+      "load_segment_alignment": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "lib/x86_64/libsurface_util_jni.so",
+      "load_segment_alignment": [
+        16384,
+        16384
+      ]
+    }
+  ],
+  "bundled_model_count": 4,
+  "no_network_permission": true
+}

@@ -1,0 +1,15 @@
+{
+  "report": {
+    "pages_inspected": 11,
+    "rendered_from_final_docx": true,
+    "sha256": "7f327a65dff156e681c2e10fd4cd0ff927e106b133b249010e6d3ba5f392c011"
+  },
+  "presentation": {
+    "slides_inspected": 18,
+    "rendered_from_final_pptx": true,
+    "sha256": "22b09dd5305b6f434dd68ebcb084072ffc0ec88f55eeb71d7fbb34785d494c08",
+    "native_powerpoint_opened": true,
+    "three_native_charts_resized_in_test_copy_and_reopened": true
+  },
+  "notes": "All final report pages and all Artifact Tool slide renders inspected; native PowerPoint representative table and chart renders inspected. QA images are not submission artifacts."
+}

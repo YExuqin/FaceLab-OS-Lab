@@ -1,0 +1,31 @@
+This package is prepared for non-commercial academic coursework.
+
+SCRFD-500M-KPS weights
+Source: InsightFace official buffalo_sc model pack.
+Model zoo states that all provided models are for non-commercial research purposes only.
+https://github.com/deepinsight/insightface/tree/master/model_zoo
+https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_sc.zip
+The detector ONNX is extracted without retraining and renamed scrfd_500m.onnx.
+
+EdgeFace-XXS weights
+Copyright (c) 2024, Anjith George, Christophe Ecabert, Hatef Otroshi Shahreza,
+Ketan Kotwal, Sebastien Marcel, Idiap Research Institute.
+Official model card: https://huggingface.co/Idiap/EdgeFace-XXS
+License: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en
+Changes in this project: PyTorch weights exported to ONNX opset 17; an additional
+MatMul/Gemm dynamic INT8 version is produced for classroom comparison. The model
+authors do not endorse this application. These modified weight artifacts retain
+the model weight license. The separate inference source BSD license is included.
+
+MiniFASNetV2 weights and code
+Source: minivision-ai/Silent-Face-Anti-Spoofing, official
+resources/anti_spoof_models/2.7_80x80_MiniFASNetV2.pth.
+Converted to ONNX opset 17 without retraining.
+https://github.com/minivision-ai/Silent-Face-Anti-Spoofing
+The repository Apache 2.0 license text is included.
+
+Downloaded and converted file hashes and exact URLs are recorded in
+models-manifest.json. No third-party rights are transferred to the student's
+original application source by this notice.
