@@ -5,8 +5,12 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -40,6 +44,7 @@ import androidx.camera.core.ViewPort;
 import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.camera.view.PreviewView;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.WindowCompat;
 import com.google.common.util.concurrent.ListenableFuture;
 import edu.swu.facelab.camera.FrameConverter;
 import edu.swu.facelab.core.LiveWindow;
@@ -58,6 +63,12 @@ import java.util.concurrent.atomic.AtomicLong;
 // This course app intentionally has a Chinese UI and ASCII decimal configuration input.
 @android.annotation.SuppressLint("SetTextI18n")
 public final class MainActivity extends ComponentActivity {
+  private static final int BACKGROUND = 0xFF0D1921;
+  private static final int SURFACE = 0xFF172A34;
+  private static final int TEXT = 0xFFF2F7F8;
+  private static final int MUTED = 0xFF9CB5C0;
+  private static final int ACCENT = 0xFF55DFC2;
+  private static final int OUTLINE = 0xFF2C4652;
   private final Handler main = new Handler(Looper.getMainLooper());
   private final ExecutorService analysis =
       Executors.newSingleThreadExecutor(r -> new Thread(r, "camera-analysis"));
@@ -98,7 +109,12 @@ public final class MainActivity extends ComponentActivity {
   @Override
   public void onCreate(Bundle saved) {
     super.onCreate(saved);
-    getWindow().setStatusBarColor(Color.rgb(16, 40, 44));
+    getWindow().setStatusBarColor(BACKGROUND);
+    getWindow().setNavigationBarColor(BACKGROUND);
+    WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+        .setAppearanceLightStatusBars(false);
+    WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+        .setAppearanceLightNavigationBars(false);
     log = new EventLog(this, "main");
     config = loadConfig();
     templates = new TemplateStore(this);
@@ -133,43 +149,71 @@ public final class MainActivity extends ComponentActivity {
             "abis",
             Arrays.toString(Build.SUPPORTED_ABIS),
             "app_version",
-            "1.0.0",
+            edu.swu.facelab.BuildConfig.VERSION_NAME,
             "config",
             config.label()));
   }
 
   private void buildUi() {
     LinearLayout root = column();
-    root.setBackgroundColor(Color.rgb(241, 246, 245));
+    root.setBackgroundColor(BACKGROUND);
     root.setFitsSystemWindows(true);
     setContentView(root);
     LinearLayout header = column();
     header.setPadding(dp(20), dp(14), dp(20), dp(14));
-    header.setBackgroundColor(Color.rgb(16, 40, 44));
+    header.setBackgroundColor(BACKGROUND);
     TextView title = text("FaceLab", 25, Color.WHITE, true);
-    header.addView(title);
-    TextView subtitle = text("端侧人脸分析  /  操作系统综合实验", 12, Color.rgb(160, 205, 205), false);
+    LinearLayout brand = row();
+    brand.setGravity(Gravity.CENTER_VERTICAL);
+    brand.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+    TextView offline = text("●  离线运行", 11, ACCENT, false);
+    offline.setPadding(dp(12), dp(7), dp(12), dp(7));
+    offline.setBackground(rounded(SURFACE, 20, OUTLINE));
+    brand.addView(offline);
+    header.addView(brand);
+    TextView subtitle = text("端侧人脸分析  /  操作系统综合实验", 12, MUTED, false);
     header.addView(subtitle);
     root.addView(header);
     LinearLayout tabs = row();
+    tabs.setPadding(dp(12), 0, dp(12), dp(8));
     Button previewTab = button("识别预览"), systemTab = button("系统与实验");
+    styleButton(previewTab, true);
     tabs.addView(previewTab, weight());
     tabs.addView(systemTab, weight());
     root.addView(tabs);
     FrameLayout pages = new FrameLayout(this);
     root.addView(pages, new LinearLayout.LayoutParams(-1, 0, 1));
     previewPage = column();
+    boolean landscape =
+        getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
+    if (landscape) previewPage.setOrientation(LinearLayout.HORIZONTAL);
     pages.addView(previewPage, new FrameLayout.LayoutParams(-1, -1));
     FrameLayout viewfinder = new FrameLayout(this);
-    viewfinder.setBackgroundColor(Color.rgb(14, 31, 35));
-    previewPage.addView(viewfinder, new LinearLayout.LayoutParams(-1, 0, 1));
+    viewfinder.setBackground(rounded(0xFF071218, 20, OUTLINE));
+    viewfinder.setClipToOutline(true);
+    previewPage.addView(
+        viewfinder,
+        landscape
+            ? new LinearLayout.LayoutParams(0, -1, 1)
+            : new LinearLayout.LayoutParams(-1, 0, 1));
+    LinearLayout.LayoutParams cameraLayout =
+        (LinearLayout.LayoutParams) viewfinder.getLayoutParams();
+    cameraLayout.setMargins(dp(16), dp(4), dp(16), dp(12));
     preview = new PreviewView(this);
     preview.setImplementationMode(PreviewView.ImplementationMode.COMPATIBLE);
     preview.setScaleType(PreviewView.ScaleType.FIT_CENTER);
     viewfinder.addView(preview, new FrameLayout.LayoutParams(-1, -1));
     overlay = new FaceOverlay(this);
     viewfinder.addView(overlay, new FrameLayout.LayoutParams(-1, -1));
+    TextView cameraLabel = text("前置摄像头", 11, TEXT, false);
+    cameraLabel.setPadding(dp(10), dp(4), dp(10), dp(4));
+    cameraLabel.setBackground(rounded(0xCC172A34, 14, 0));
+    FrameLayout.LayoutParams cameraLabelLayout =
+        new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.START);
+    cameraLabelLayout.setMargins(dp(12), dp(12), 0, 0);
+    viewfinder.addView(cameraLabel, cameraLabelLayout);
     permissionButton = button("允许使用前置摄像头");
+    styleButton(permissionButton, true);
     FrameLayout.LayoutParams permissionLayout =
         new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER);
     viewfinder.addView(permissionButton, permissionLayout);
@@ -179,25 +223,40 @@ public final class MainActivity extends ComponentActivity {
             startCamera();
           else permission.launch(Manifest.permission.CAMERA);
         });
+    LinearLayout information = column();
+    ScrollView infoScroll = new ScrollView(this);
+    infoScroll.setFillViewport(true);
+    infoScroll.addView(information);
+    previewPage.addView(
+        infoScroll,
+        landscape
+            ? new LinearLayout.LayoutParams(0, -1, 1)
+            : new LinearLayout.LayoutParams(-1, -2));
     LinearLayout results = column();
-    results.setPadding(dp(18), dp(10), dp(18), dp(6));
-    identityText = text("等待前置摄像头", 21, Color.rgb(19, 61, 65), true);
-    liveText = text("保持单人脸、正视镜头", 14, Color.rgb(71, 96, 99), false);
-    metricsText = text("检测 —   活体 —   识别 —", 12, Color.rgb(71, 96, 99), false);
-    connectionText = text("模型加载中", 11, Color.rgb(71, 96, 99), false);
+    results.setPadding(dp(16), dp(12), dp(16), dp(12));
+    results.setBackground(rounded(SURFACE, 18, OUTLINE));
+    identityText = text("等待前置摄像头", 21, TEXT, true);
+    liveText = text("保持单人脸、正视镜头", 14, MUTED, false);
+    metricsText = text("检测 —   活体 —   识别 —", 12, MUTED, false);
+    connectionText = text("模型加载中", 11, MUTED, false);
     results.addView(identityText);
     results.addView(liveText);
     results.addView(metricsText);
     results.addView(connectionText);
-    previewPage.addView(results);
+    LinearLayout.LayoutParams resultLayout = new LinearLayout.LayoutParams(-1, -2);
+    resultLayout.setMargins(dp(16), 0, dp(16), 0);
+    information.addView(results, resultLayout);
     LinearLayout actions = row();
+    actions.setPadding(dp(12), dp(8), dp(12), dp(12));
     Button register = button("注册身份"), delete = button("删除模板");
+    styleButton(register, true);
     actions.addView(register, weight());
     actions.addView(delete, weight());
-    previewPage.addView(actions);
+    information.addView(actions);
     register.setOnClickListener(v -> register());
     delete.setOnClickListener(v -> delete());
     ScrollView scroll = new ScrollView(this);
+    scroll.setBackgroundColor(BACKGROUND);
     systemPage = column();
     systemPage.setPadding(dp(18), dp(12), dp(18), dp(18));
     scroll.addView(systemPage);
@@ -205,22 +264,34 @@ public final class MainActivity extends ComponentActivity {
     pages.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
     previewTab.setOnClickListener(
         v -> {
-          previewPage.setVisibility(View.VISIBLE);
+          previewPage.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
+          styleButton(previewTab, true);
+          styleButton(systemTab, false);
           scroll.setVisibility(View.GONE);
         });
     systemTab.setOnClickListener(
         v -> {
-          previewPage.setVisibility(View.GONE);
+          // Keep the preview surface laid out while the opaque system page covers it.
+          // GONE during camera startup can prevent SurfaceRequest completion.
+          previewPage.setImportantForAccessibility(
+              View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+          styleButton(previewTab, false);
+          styleButton(systemTab, true);
           scroll.setVisibility(View.VISIBLE);
         });
-    systemPage.addView(text("运行状态", 19, Color.rgb(19, 61, 65), true));
-    debugText = text("等待模型连接", 13, Color.rgb(54, 79, 82), false);
+    systemPage.addView(text("运行状态", 19, TEXT, true));
+    debugText = text("等待模型连接", 13, MUTED, false);
     debugText.setTypeface(Typeface.MONOSPACE);
+    debugText.setTextSize(12);
+    debugText.setLineSpacing(dp(3), 1f);
+    debugText.setPadding(dp(14), dp(14), dp(14), dp(14));
+    debugText.setBackground(rounded(SURFACE, 16, OUTLINE));
     systemPage.addView(debugText);
-    systemPage.addView(text("端到端时延 · 最近60帧", 12, Color.rgb(71, 96, 99), false));
+    systemPage.addView(text("端到端时延 · 最近60帧", 12, MUTED, false));
     chart = new LatencyChart(this);
+    chart.setBackground(rounded(SURFACE, 14, OUTLINE));
     systemPage.addView(chart, new LinearLayout.LayoutParams(-1, dp(74)));
-    systemPage.addView(text("对照配置", 19, Color.rgb(19, 61, 65), true));
+    systemPage.addView(text("对照配置", 19, TEXT, true));
     dualOption = new CheckBox(this);
     dualOption.setText("独立 AI 进程（关闭即单进程）");
     dualOption.setChecked(config.dualProcess);
@@ -244,19 +315,27 @@ public final class MainActivity extends ComponentActivity {
     similarityOption = number("身份余弦阈值（需按教学数据校准）", config.similarityThreshold);
     liveOption = number("活体分数阈值（需按设备校准）", config.liveThreshold);
     Button apply = button("应用配置并重新加载模型");
+    styleButton(apply, true);
     systemPage.addView(apply);
     apply.setOnClickListener(v -> applyConfig());
-    systemPage.addView(text("实验记录", 19, Color.rgb(19, 61, 65), true));
+    systemPage.addView(text("实验记录", 19, TEXT, true));
     scenarioOption =
         spinner(
             "场景标签",
             new String[] {
-              "unlabelled", "live_known", "live_unknown", "print", "screen_photo", "screen_video"
+              "unlabelled",
+              "emulator_replay",
+              "live_known",
+              "live_unknown",
+              "print",
+              "screen_photo",
+              "screen_video"
             },
             0);
-    runText = text("未开始记录；原始事件始终保存在应用私有目录。", 12, Color.rgb(71, 96, 99), false);
+    runText = text("未开始记录；原始事件始终保存在应用私有目录。", 12, MUTED, false);
     systemPage.addView(runText);
     recordButton = button("开始一次30秒记录");
+    styleButton(recordButton, true);
     systemPage.addView(recordButton);
     recordButton.setOnClickListener(
         v -> {
@@ -271,11 +350,7 @@ public final class MainActivity extends ComponentActivity {
           if (current != null) current.crashService();
         });
     systemPage.addView(
-        text(
-            "仅离线教学使用。模板在本机加密保存，可删除。应用没有网络权限。活体分数不是安全认证；阈值和误判须在真实场景记录。",
-            12,
-            Color.rgb(71, 96, 99),
-            false));
+        text("仅离线教学使用。模板在本机加密保存，可删除。应用没有网络权限。活体分数不是安全认证；阈值和误判须在真实场景记录。", 12, MUTED, false));
   }
 
   private void startClient() {
@@ -356,6 +431,8 @@ public final class MainActivity extends ComponentActivity {
       return;
     }
     permissionButton.setVisibility(View.GONE);
+    identityText.setText("正在启动前置摄像头");
+    liveText.setText("保持单人脸、正视镜头");
     ListenableFuture<ProcessCameraProvider> future = ProcessCameraProvider.getInstance(this);
     future.addListener(
         () -> {
@@ -866,7 +943,9 @@ public final class MainActivity extends ComponentActivity {
   }
 
   private LinearLayout.LayoutParams weight() {
-    return new LinearLayout.LayoutParams(0, -2, 1);
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(48), 1);
+    params.setMargins(dp(4), dp(2), dp(4), dp(2));
+    return params;
   }
 
   private TextView text(String content, int size, int color, boolean bold) {
@@ -879,35 +958,69 @@ public final class MainActivity extends ComponentActivity {
     return v;
   }
 
+  private GradientDrawable rounded(int fill, int radius, int stroke) {
+    GradientDrawable background = new GradientDrawable();
+    background.setColor(fill);
+    background.setCornerRadius(dp(radius));
+    if (stroke != 0) background.setStroke(dp(1), stroke);
+    return background;
+  }
+
+  private void styleButton(Button button, boolean primary) {
+    button.setBackground(
+        new RippleDrawable(
+            ColorStateList.valueOf(0x3355DFC2),
+            rounded(primary ? ACCENT : SURFACE, 14, primary ? 0 : OUTLINE),
+            null));
+    button.setTextColor(primary ? BACKGROUND : TEXT);
+  }
+
   private Button button(String label) {
     Button v = new Button(this);
     v.setText(label);
-    v.setTextSize(13);
+    v.setTextSize(14);
+    v.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
     v.setAllCaps(false);
-    v.setTextColor(Color.rgb(0, 100, 106));
+    v.setStateListAnimator(null);
+    v.setElevation(0);
+    v.setMinHeight(dp(48));
+    v.setPadding(dp(12), dp(8), dp(12), dp(8));
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(48));
+    params.setMargins(0, dp(7), 0, dp(7));
+    v.setLayoutParams(params);
+    styleButton(v, false);
     return v;
   }
 
   private Spinner spinner(String label, String[] choices, int selected) {
-    systemPage.addView(text(label, 12, Color.rgb(71, 96, 99), false));
+    systemPage.addView(text(label, 12, MUTED, false));
     Spinner v = new Spinner(this);
     ArrayAdapter<String> adapter =
         new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, choices);
     adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+    v.setBackground(rounded(SURFACE, 12, OUTLINE));
+    v.setPadding(dp(12), 0, dp(8), 0);
     v.setAdapter(adapter);
     v.setSelection(selected);
-    systemPage.addView(v, new LinearLayout.LayoutParams(-1, dp(42)));
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(46));
+    params.setMargins(0, dp(3), 0, dp(10));
+    systemPage.addView(v, params);
     return v;
   }
 
   private EditText number(String label, float value) {
-    systemPage.addView(text(label, 12, Color.rgb(71, 96, 99), false));
+    systemPage.addView(text(label, 12, MUTED, false));
     EditText v = new EditText(this);
     v.setInputType(
         android.text.InputType.TYPE_CLASS_NUMBER | android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL);
     v.setText(Float.toString(value));
     v.setTextSize(14);
-    systemPage.addView(v);
+    v.setTextColor(TEXT);
+    v.setBackground(rounded(SURFACE, 12, OUTLINE));
+    v.setPadding(dp(14), dp(8), dp(14), dp(8));
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(48));
+    params.setMargins(0, dp(3), 0, dp(10));
+    systemPage.addView(v, params);
     return v;
   }
 }

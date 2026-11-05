@@ -45,8 +45,12 @@ public final class FaceOverlay extends View {
           bottom = dy + rows[i + 3] * scale;
       canvas.drawRoundRect(left, top, right, bottom, 10, 10, paint);
       paint.setStyle(Paint.Style.FILL);
+      float density = getResources().getDisplayMetrics().density;
       canvas.drawText(
-          String.format(Locale.US, "%.2f", rows[i + 4]), left, Math.max(18, top - 6), paint);
+          String.format(Locale.US, "%.2f", rows[i + 4]),
+          Math.max(8 * density, left + 6 * density),
+          Math.max(54 * density, top - 6 * density),
+          paint);
       paint.setColor(Color.rgb(255, 202, 107));
       for (int k = 0; k < 5; k++)
         canvas.drawCircle(

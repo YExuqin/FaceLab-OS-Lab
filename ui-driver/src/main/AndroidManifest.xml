@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="FaceLab validation driver" />
+    <instrumentation android:name=".UiDriver" android:targetPackage="edu.swu.facelab.driver" android:label="External UI validation" />
+</manifest>

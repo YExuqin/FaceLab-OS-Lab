@@ -26,12 +26,12 @@ public final class LatencyChart extends View {
   @Override
   protected void onDraw(Canvas c) {
     super.onDraw(c);
-    p.setColor(Color.rgb(213, 225, 224));
+    p.setColor(Color.rgb(44, 70, 82));
     p.setStrokeWidth(1);
     c.drawLine(0, getHeight() - 8, getWidth(), getHeight() - 8, p);
     float max = 100;
     for (int i = 0; i < size; i++) max = Math.max(max, values[i]);
-    p.setColor(Color.rgb(0, 127, 131));
+    p.setColor(Color.rgb(85, 223, 194));
     p.setStrokeWidth(3);
     for (int i = 1; i < size; i++) {
       int a = (index - size + i - 1 + 60) % 60, b = (a + 1) % 60;
