@@ -16,6 +16,37 @@ import org.junit.runner.RunWith;
 @RunWith(AndroidJUnit4.class)
 public class TemplateStoreTest {
   @Test
+  public void thirtyDenseTemplatesPersistAcrossReload() throws Exception {
+    Context original = InstrumentationRegistry.getInstrumentation().getTargetContext();
+    File dir = new File(original.getCacheDir(), "capacity-test-" + System.nanoTime());
+    assertTrue(dir.mkdir());
+    Context isolated =
+        new ContextWrapper(original) {
+          @Override
+          public File getFilesDir() {
+            return dir;
+          }
+        };
+    try {
+      TemplateStore store = new TemplateStore(isolated);
+      java.util.Random random = new java.util.Random(20261105);
+      for (int i = 0; i < 30; i++) {
+        float[] vector = new float[512];
+        for (int j = 0; j < vector.length; j++) vector[j] = random.nextFloat() - .5f;
+        store.register("Capacity_" + i, vector, false, .65f);
+      }
+      android.util.Log.i(
+          "FaceLabTests", "template_bytes=" + new File(dir, "templates.enc").length());
+      TemplateStore loaded = new TemplateStore(isolated);
+      loaded.load();
+      assertEquals(30, loaded.names().size());
+    } finally {
+      for (File f : dir.listFiles()) assertTrue(f.delete());
+      assertTrue(dir.delete());
+    }
+  }
+
+  @Test
   public void encryptedRoundTripDuplicateRejectionDeleteAndTamper() throws Exception {
     Context original = InstrumentationRegistry.getInstrumentation().getTargetContext();
     File dir = new File(original.getCacheDir(), "template-test-" + System.nanoTime());

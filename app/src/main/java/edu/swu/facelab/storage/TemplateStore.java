@@ -23,6 +23,9 @@ import org.json.JSONObject;
 
 /** One encrypted private file; the UI calls mutations on its storage executor. */
 public final class TemplateStore {
+  // Thirty dense 512-float vectors need over 300 KB when JSON retains numeric precision.
+  private static final int MAX_FILE_BYTES = 512 * 1024;
+
   public static final class Template {
     public final String name;
     private final float[] feature;
@@ -96,7 +99,7 @@ public final class TemplateStore {
       int n;
       while ((n = in.read(block)) != -1) {
         out.write(block, 0, n);
-        if (out.size() > 200_000) throw new IllegalStateException("Template file too large");
+        if (out.size() > MAX_FILE_BYTES) throw new IllegalStateException("Template file too large");
       }
       bytes = out.toByteArray();
     }
