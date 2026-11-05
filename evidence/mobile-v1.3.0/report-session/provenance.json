@@ -1,0 +1,5 @@
+{
+  "app_version": "1.3.0",
+  "apk_sha256": "e8f1dec3c87fc6a207203355fb1933b6a86ab8b0e852cb4c179eaa2fd056509d",
+  "scope": "Report and presentation UI capture before nonvisual draw-allocation and XML-constructor cleanup; application behavior and layout unchanged"
+}

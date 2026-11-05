@@ -1,8 +1,8 @@
 {
   "report": {
-    "sha256": "a657fd601dfd88393b5d85a376ac843d6faba012c84902ccfbc90bbfb16ddf96",
-    "pages_including_cover": 36,
-    "body_page_numbers": "1–35",
+    "sha256": "c65f029fa05a9498e58f4e59ce0eaec0c18d38867486a669bffa89d79b227849",
+    "pages_including_cover": 35,
+    "body_page_numbers": "1–34",
     "figures": 8,
     "code_blocks": 13,
     "native_math_objects": 14,
@@ -11,7 +11,7 @@
     "reference_parts_preserved": true
   },
   "presentation": {
-    "sha256": "2a4fe8a4056c2a8b243680c84809f112f398735addec76b7ce1ffc998b1053dc",
+    "sha256": "48fb79c85006efcea37add83ce91a1c2cfeb24996e6f31e9f24269cde2740890",
     "slides": 20,
     "editable_charts": 2,
     "embedded_chart_workbooks": 2,
@@ -20,8 +20,8 @@
     "native_powerpoint_open_resize_save_reopen": "pass"
   },
   "apk": {
-    "version": "1.2.1",
-    "sha256": "8e7c51149099e7e2e58155461ac4486fc3b2a5104486ff3aa8c3fef60050bd5f"
+    "version": "1.3.0",
+    "sha256": "3c539ce8786eccd7b658df31519212018145a42cf34fbc60f2e92a6b4b89d1cf"
   },
   "benchmark": {
     "version": "1.2.0",
@@ -29,5 +29,5 @@
     "complete_runs": 21,
     "displayed_frames": 8644
   },
-  "visual_review": "Final report body pages checked directly or matched pixel-for-pixel to reviewed renders; all new pages checked. All 20 slide layouts inspected, with final changed slides checked in native PowerPoint."
+  "visual_review": "Final 35-page report rendered and inspected. Pages 6, 22 and 35 inspected directly; other body areas matched reviewed render pixels. Native PowerPoint slides 4, 8, 9, 12 and 18 inspected; remaining 15 slide renders are byte-pixel identical to reviewed v7 layouts."
 }

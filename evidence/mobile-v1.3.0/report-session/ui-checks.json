@@ -1,0 +1,63 @@
+[
+  {
+    "test": "early_navigation_preserves_camera",
+    "check": "PASS",
+    "detail": "UI PID 5128  /  AI PID 5148\n双进程已连接\ndual_t2_q1_d320_fp32\nUI: main · 分析: camera-analysis\nAI: ai-service · ORT intra=2\n许可 0/1 · 在途 1\n已处理 9 · 已丢弃 20 · 错误 0\nIPC 请求 9 · 传输估计 10.89 ms\n有效 FPS 10.0 · E2E 88.1 ms\nUI 回调间隔>32ms: 10/408"
+  },
+  {
+    "test": "back_returns_to_recognition",
+    "check": "PASS",
+    "detail": "System back from experiment returns to recognition"
+  },
+  {
+    "test": "landmark_overlay_toggle",
+    "check": "PASS",
+    "detail": "Diagnostic overlay toggles in the same live camera view"
+  },
+  {
+    "test": "consent_required",
+    "check": "PASS",
+    "detail": "Enrollment sheet stays open until explicit consent"
+  },
+  {
+    "test": "enrollment_keyboard",
+    "check": "PASS",
+    "detail": "Input method is open and sheet is resized above it; screenshot reviewed"
+  },
+  {
+    "test": "enroll_and_identity_library",
+    "check": "PASS",
+    "detail": "Consented public fixture label appears in recognition and identity list"
+  },
+  {
+    "test": "background_resume",
+    "check": "PASS",
+    "detail": "Camera resumes and matches the enrolled public fixture"
+  },
+  {
+    "test": "landscape_layout",
+    "check": "PASS",
+    "detail": {
+      "width": 2400,
+      "height": 1080
+    }
+  },
+  {
+    "test": "service_recovery",
+    "check": "PASS",
+    "detail": {
+      "before_pid": "5148",
+      "after_pid": "6611"
+    }
+  },
+  {
+    "test": "delete_and_restart",
+    "check": "PASS",
+    "detail": "Cancel retains entry; delete removes it and remains unknown after restart"
+  },
+  {
+    "test": "large_text",
+    "check": "PASS",
+    "detail": "Android font scale 1.3, primary action and navigation remain visible"
+  }
+]

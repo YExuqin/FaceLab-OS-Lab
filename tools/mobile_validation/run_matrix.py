@@ -35,11 +35,12 @@ def configure(c):
     adb("shell","am","start","-W","-n","edu.swu.facelab/.ui.MainActivity")
     wait("活体通过")
     time.sleep(10)
-    command("click","系统与实验")
+    command("click","实验");command("click","查看线程与 IPC")
     label=f"{'dual' if dual else 'single'}_t{threads}_q{capacity}_d{size}_{'int8' if int8 else 'fp32'}"
     wait(label)
+    command("click","收起线程与 IPC")
     command("scroll","down")
-    command("click","unlabelled");command("click","emulator_replay")
+    command("click","场景");command("click","emulator_replay")
     return label
 
 for repeat in range(3):

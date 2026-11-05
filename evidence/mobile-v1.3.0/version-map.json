@@ -1,0 +1,36 @@
+{
+  "current_version": "1.3.0",
+  "current_apk_sha256": "3c539ce8786eccd7b658df31519212018145a42cf34fbc60f2e92a6b4b89d1cf",
+  "previous_version": "1.2.1",
+  "previous_apk_sha256": "8e7c51149099e7e2e58155461ac4486fc3b2a5104486ff3aa8c3fef60050bd5f",
+  "unchanged_model_and_native_assets": [
+    "lib/arm64-v8a/libimage_processing_util_jni.so",
+    "lib/arm64-v8a/libonnxruntime.so",
+    "lib/arm64-v8a/libonnxruntime4j_jni.so",
+    "lib/arm64-v8a/libsurface_util_jni.so",
+    "lib/armeabi-v7a/libimage_processing_util_jni.so",
+    "lib/armeabi-v7a/libonnxruntime.so",
+    "lib/armeabi-v7a/libonnxruntime4j_jni.so",
+    "lib/armeabi-v7a/libsurface_util_jni.so",
+    "lib/x86/libimage_processing_util_jni.so",
+    "lib/x86/libonnxruntime.so",
+    "lib/x86/libonnxruntime4j_jni.so",
+    "lib/x86/libsurface_util_jni.so",
+    "lib/x86_64/libimage_processing_util_jni.so",
+    "lib/x86_64/libonnxruntime.so",
+    "lib/x86_64/libonnxruntime4j_jni.so",
+    "lib/x86_64/libsurface_util_jni.so",
+    "assets/models/edgeface_xxs.onnx",
+    "assets/models/edgeface_xxs_int8.onnx",
+    "assets/models/minifasnet_v2.onnx",
+    "assets/models/scrfd_500m.onnx"
+  ],
+  "benchmark_version": "1.2.0",
+  "benchmark_apk_sha256": "0a502f7254b4eec9a6c6ba9eff5054e1cbd98b3ba97628695ba70cd9e0965af7",
+  "change_scope": "Native UI navigation, recognition layout, identity library, bottom sheets, system insets, expandable experiment details and UI automation selectors. Existing 21-run performance data remains version 1.2.0; the 30s v1.3.0 run checks recording controls only.",
+  "report_capture_session": {
+    "folder": "report-session",
+    "apk_sha256": "e8f1dec3c87fc6a207203355fb1933b6a86ab8b0e852cb4c179eaa2fd056509d",
+    "relationship_to_final": "Same mobile layout and behavior. Final build removes per-frame corner-array allocation, reuses icon Path and adds the standard Context constructor."
+  }
+}

@@ -17,3 +17,5 @@ evidence/emulator/*.perfetto-trace
 *.swp
 *.swo
 *~
+
+evidence/mobile-v1.3.0/events/

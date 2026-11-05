@@ -2,6 +2,7 @@ package edu.swu.facelab.ui;
 
 import android.Manifest;
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -23,6 +24,8 @@ import android.util.Size;
 import android.view.Choreographer;
 import android.view.Gravity;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -31,6 +34,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.ComponentActivity;
@@ -44,7 +48,10 @@ import androidx.camera.core.ViewPort;
 import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.camera.view.PreviewView;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import com.google.common.util.concurrent.ListenableFuture;
 import edu.swu.facelab.camera.FrameConverter;
 import edu.swu.facelab.core.LiveWindow;
@@ -63,12 +70,12 @@ import java.util.concurrent.atomic.AtomicLong;
 // This course app intentionally has a Chinese UI and ASCII decimal configuration input.
 @android.annotation.SuppressLint("SetTextI18n")
 public final class MainActivity extends ComponentActivity {
-  private static final int BACKGROUND = 0xFF0D1921;
-  private static final int SURFACE = 0xFF172A34;
-  private static final int TEXT = 0xFFF2F7F8;
-  private static final int MUTED = 0xFF9CB5C0;
-  private static final int ACCENT = 0xFF55DFC2;
-  private static final int OUTLINE = 0xFF2C4652;
+  private static final int BACKGROUND = 0xFFF5F7F6;
+  private static final int SURFACE = 0xFFFFFFFF;
+  private static final int TEXT = 0xFF182D2A;
+  private static final int MUTED = 0xFF73817D;
+  private static final int ACCENT = 0xFF167A68;
+  private static final int OUTLINE = 0xFFE3E9E6;
   private final Handler main = new Handler(Looper.getMainLooper());
   private final ExecutorService analysis =
       Executors.newSingleThreadExecutor(r -> new Thread(r, "camera-analysis"));
@@ -82,7 +89,23 @@ public final class MainActivity extends ComponentActivity {
   private LinearLayout previewPage, systemPage;
   private Button permissionButton, recordButton;
   private LatencyChart chart;
-  private CheckBox dualOption, int8Option;
+  private LinearLayout identityList, configBody;
+  private ScrollView identityPage, systemScroll;
+  private TextView pageTitle, statusChip, resultHint, identityCount, e2eValue, fpsValue, queueValue;
+  private Button enrollButton;
+  private final LinearLayout[] navItems = new LinearLayout[3];
+  private final AppIcon[] navIcons = new AppIcon[3];
+  private final TextView[] navLabels = new TextView[3];
+  private int selectedPage;
+  private boolean showLandmarks;
+  private final androidx.activity.OnBackPressedCallback pageBack =
+      new androidx.activity.OnBackPressedCallback(false) {
+        @Override
+        public void handleOnBackPressed() {
+          selectPage(0);
+        }
+      };
+  private Switch dualOption, int8Option;
   private Spinner threadOption, capacityOption, sizeOption, scenarioOption;
   private EditText similarityOption, liveOption;
   private volatile RunConfig config;
@@ -109,12 +132,14 @@ public final class MainActivity extends ComponentActivity {
   @Override
   public void onCreate(Bundle saved) {
     super.onCreate(saved);
-    getWindow().setStatusBarColor(BACKGROUND);
-    getWindow().setNavigationBarColor(BACKGROUND);
+    WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+    getWindow().setStatusBarColor(Color.TRANSPARENT);
+    getWindow().setNavigationBarColor(Color.TRANSPARENT);
+    if (Build.VERSION.SDK_INT >= 29) getWindow().setNavigationBarContrastEnforced(false);
     WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-        .setAppearanceLightStatusBars(false);
+        .setAppearanceLightStatusBars(true);
     WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-        .setAppearanceLightNavigationBars(false);
+        .setAppearanceLightNavigationBars(true);
     log = new EventLog(this, "main");
     config = loadConfig();
     templates = new TemplateStore(this);
@@ -126,10 +151,13 @@ public final class MainActivity extends ComponentActivity {
               else showPermissionDenied();
             });
     buildUi();
+    getOnBackPressedDispatcher().addCallback(this, pageBack);
+    if (saved != null) selectPage(saved.getInt("page", 0));
     storage.execute(
         () -> {
           try {
             templates.load();
+            main.post(this::refreshIdentities);
           } catch (Exception e) {
             main.post(() -> error("模板读取失败，请在系统页清空应用数据后重新注册：" + e.getMessage()));
           }
@@ -157,171 +185,252 @@ public final class MainActivity extends ComponentActivity {
   private void buildUi() {
     LinearLayout root = column();
     root.setBackgroundColor(BACKGROUND);
-    root.setFitsSystemWindows(true);
     setContentView(root);
-    LinearLayout header = column();
-    header.setPadding(dp(20), dp(14), dp(20), dp(14));
-    header.setBackgroundColor(BACKGROUND);
-    TextView title = text("FaceLab", 25, Color.WHITE, true);
-    LinearLayout brand = row();
-    brand.setGravity(Gravity.CENTER_VERTICAL);
-    brand.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
-    TextView offline = text("●  离线运行", 11, ACCENT, false);
-    offline.setPadding(dp(12), dp(7), dp(12), dp(7));
-    offline.setBackground(rounded(SURFACE, 20, OUTLINE));
-    brand.addView(offline);
-    header.addView(brand);
-    TextView subtitle = text("端侧人脸分析  /  操作系统综合实验", 12, MUTED, false);
-    header.addView(subtitle);
-    root.addView(header);
-    LinearLayout tabs = row();
-    tabs.setPadding(dp(12), 0, dp(12), dp(8));
-    Button previewTab = button("识别预览"), systemTab = button("系统与实验");
-    styleButton(previewTab, true);
-    tabs.addView(previewTab, weight());
-    tabs.addView(systemTab, weight());
-    root.addView(tabs);
+    ViewCompat.setOnApplyWindowInsetsListener(
+        root,
+        (view, insets) -> {
+          Insets safe =
+              insets.getInsets(
+                  WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+          view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
+          return insets;
+        });
+    ViewCompat.requestApplyInsets(root);
+    boolean landscape =
+        getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
+    LinearLayout header = row();
+    header.setGravity(Gravity.CENTER_VERTICAL);
+    header.setPadding(dp(24), 0, dp(20), 0);
+    pageTitle = text("FaceLab", 24, TEXT, true);
+    pageTitle.setLetterSpacing(-.025f);
+    header.addView(pageTitle, new LinearLayout.LayoutParams(0, -2, 1));
+    LinearLayout privacy = row();
+    privacy.setGravity(Gravity.CENTER_VERTICAL);
+    privacy.setPadding(dp(10), dp(6), dp(10), dp(6));
+    privacy.setBackground(rounded(0xFFE7F1ED, 20, 0));
+    privacy.addView(
+        new AppIcon(this, "shield", ACCENT), new LinearLayout.LayoutParams(dp(15), dp(15)));
+    TextView privacyLabel = text(" 本机处理", 11, ACCENT, true);
+    privacy.addView(privacyLabel);
+    header.addView(privacy);
+    root.addView(header, new LinearLayout.LayoutParams(-1, dp(landscape ? 44 : 58)));
+
     FrameLayout pages = new FrameLayout(this);
     root.addView(pages, new LinearLayout.LayoutParams(-1, 0, 1));
     previewPage = column();
-    boolean landscape =
-        getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
+    previewPage.setPadding(dp(20), dp(4), dp(20), dp(8));
     if (landscape) previewPage.setOrientation(LinearLayout.HORIZONTAL);
     pages.addView(previewPage, new FrameLayout.LayoutParams(-1, -1));
+    LinearLayout cameraColumn = column();
+    TextView guide = text("面向镜头，识别自动开始", 13, MUTED, false);
+    guide.setPadding(dp(4), 0, 0, dp(12));
+    cameraColumn.addView(guide);
     FrameLayout viewfinder = new FrameLayout(this);
-    viewfinder.setBackground(rounded(0xFF071218, 20, OUTLINE));
+    viewfinder.setBackground(rounded(0xFF102A25, 28, 0));
     viewfinder.setClipToOutline(true);
+    cameraColumn.addView(viewfinder, new LinearLayout.LayoutParams(-1, 0, 1));
     previewPage.addView(
-        viewfinder,
+        cameraColumn,
         landscape
-            ? new LinearLayout.LayoutParams(0, -1, 1)
+            ? new LinearLayout.LayoutParams(0, -1, 1.15f)
             : new LinearLayout.LayoutParams(-1, 0, 1));
-    LinearLayout.LayoutParams cameraLayout =
-        (LinearLayout.LayoutParams) viewfinder.getLayoutParams();
-    cameraLayout.setMargins(dp(16), dp(4), dp(16), dp(12));
     preview = new PreviewView(this);
     preview.setImplementationMode(PreviewView.ImplementationMode.COMPATIBLE);
     preview.setScaleType(PreviewView.ScaleType.FIT_CENTER);
     viewfinder.addView(preview, new FrameLayout.LayoutParams(-1, -1));
     overlay = new FaceOverlay(this);
     viewfinder.addView(overlay, new FrameLayout.LayoutParams(-1, -1));
-    TextView cameraLabel = text("前置摄像头", 11, TEXT, false);
-    cameraLabel.setPadding(dp(10), dp(4), dp(10), dp(4));
-    cameraLabel.setBackground(rounded(0xCC172A34, 14, 0));
+    TextView cameraLabel = text("●  前置相机", 11, Color.WHITE, false);
+    cameraLabel.setPadding(dp(12), dp(7), dp(12), dp(7));
+    cameraLabel.setBackground(rounded(0x99202D29, 20, 0));
     FrameLayout.LayoutParams cameraLabelLayout =
         new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.START);
-    cameraLabelLayout.setMargins(dp(12), dp(12), 0, 0);
+    cameraLabelLayout.setMargins(dp(14), dp(14), 0, 0);
     viewfinder.addView(cameraLabel, cameraLabelLayout);
-    permissionButton = button("允许使用前置摄像头");
+    View landmarks = iconButton("scan", "显示关键点", Color.WHITE, 0x99202D29);
+    FrameLayout.LayoutParams landmarkLayout =
+        new FrameLayout.LayoutParams(dp(44), dp(44), Gravity.TOP | Gravity.END);
+    landmarkLayout.setMargins(0, dp(8), dp(8), 0);
+    viewfinder.addView(landmarks, landmarkLayout);
+    landmarks.setOnClickListener(
+        v -> {
+          showLandmarks = !showLandmarks;
+          overlay.setDetails(showLandmarks);
+          landmarks.setContentDescription(showLandmarks ? "隐藏关键点" : "显示关键点");
+          landmarks.setSelected(showLandmarks);
+        });
+    permissionButton = button("开启前置摄像头");
     styleButton(permissionButton, true);
-    FrameLayout.LayoutParams permissionLayout =
-        new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER);
-    viewfinder.addView(permissionButton, permissionLayout);
+    viewfinder.addView(permissionButton, new FrameLayout.LayoutParams(-2, dp(50), Gravity.CENTER));
     permissionButton.setOnClickListener(
         v -> {
           if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
             startCamera();
           else permission.launch(Manifest.permission.CAMERA);
         });
-    LinearLayout information = column();
-    ScrollView infoScroll = new ScrollView(this);
-    infoScroll.setFillViewport(true);
-    infoScroll.addView(information);
-    previewPage.addView(
-        infoScroll,
-        landscape
-            ? new LinearLayout.LayoutParams(0, -1, 1)
-            : new LinearLayout.LayoutParams(-1, -2));
-    LinearLayout results = column();
-    results.setPadding(dp(16), dp(12), dp(16), dp(12));
-    results.setBackground(rounded(SURFACE, 18, OUTLINE));
-    identityText = text("等待前置摄像头", 21, TEXT, true);
-    liveText = text("保持单人脸、正视镜头", 14, MUTED, false);
-    metricsText = text("检测 —   活体 —   识别 —", 12, MUTED, false);
-    connectionText = text("模型加载中", 11, MUTED, false);
-    results.addView(identityText);
-    results.addView(liveText);
-    results.addView(metricsText);
-    results.addView(connectionText);
-    LinearLayout.LayoutParams resultLayout = new LinearLayout.LayoutParams(-1, -2);
-    resultLayout.setMargins(dp(16), 0, dp(16), 0);
-    information.addView(results, resultLayout);
-    LinearLayout actions = row();
-    actions.setPadding(dp(12), dp(8), dp(12), dp(12));
-    Button register = button("注册身份"), delete = button("删除模板");
-    styleButton(register, true);
-    actions.addView(register, weight());
-    actions.addView(delete, weight());
-    information.addView(actions);
-    register.setOnClickListener(v -> register());
-    delete.setOnClickListener(v -> delete());
-    ScrollView scroll = new ScrollView(this);
-    scroll.setBackgroundColor(BACKGROUND);
+
+    LinearLayout result = column();
+    result.setGravity(Gravity.CENTER_VERTICAL);
+    result.setPadding(dp(4), dp(18), dp(4), dp(4));
+    LinearLayout caption = row();
+    caption.setGravity(Gravity.CENTER_VERTICAL);
+    caption.addView(text("识别结果", 12, MUTED, false), new LinearLayout.LayoutParams(0, -2, 1));
+    statusChip = text("等待画面", 11, MUTED, true);
+    statusChip.setPadding(dp(10), dp(5), dp(10), dp(5));
+    statusChip.setBackground(rounded(0xFFE6ECE9, 16, 0));
+    caption.addView(statusChip);
+    result.addView(caption);
+    identityText = text("准备识别", 27, TEXT, true);
+    identityText.setMaxLines(2);
+    identityText.setEllipsize(android.text.TextUtils.TruncateAt.END);
+    result.addView(identityText);
+    liveText = text("请将一张人脸置于画面中", 13, MUTED, false);
+    result.addView(liveText);
+    resultHint = text("", 11, MUTED, false);
+    resultHint.setVisibility(View.GONE);
+    result.addView(resultHint);
+    enrollButton = button("录入当前人脸");
+    styleButton(enrollButton, true);
+    result.addView(enrollButton);
+    enrollButton.setOnClickListener(v -> register());
+    if (landscape) {
+      ScrollView resultScroll = new ScrollView(this);
+      resultScroll.setFillViewport(true);
+      resultScroll.addView(result);
+      LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -1, 1);
+      lp.setMargins(dp(24), 0, 0, 0);
+      previewPage.addView(resultScroll, lp);
+    } else previewPage.addView(result, new LinearLayout.LayoutParams(-1, -2));
+
+    identityPage = new ScrollView(this);
+    identityPage.setFillViewport(true);
+    identityPage.setBackgroundColor(BACKGROUND);
+    LinearLayout identityContent = column();
+    identityContent.setPadding(dp(24), dp(10), dp(24), dp(24));
+    identityPage.addView(identityContent);
+    identityCount = text("你的本地身份库", 14, MUTED, false);
+    identityContent.addView(identityCount);
+    identityList = column();
+    identityContent.addView(identityList, new LinearLayout.LayoutParams(-1, 0, 1));
+    LinearLayout privacyNote = row();
+    privacyNote.setPadding(dp(16), dp(16), dp(16), dp(16));
+    privacyNote.setBackground(rounded(0xFFE8F0EC, 18, 0));
+    privacyNote.addView(
+        new AppIcon(this, "shield", ACCENT), new LinearLayout.LayoutParams(dp(24), dp(24)));
+    TextView note = text("只保存加密特征，不保存照片。\n身份仅在本机使用，可随时删除。", 12, 0xFF49675E, false);
+    LinearLayout.LayoutParams noteLp = new LinearLayout.LayoutParams(0, -2, 1);
+    noteLp.setMargins(dp(12), 0, 0, 0);
+    privacyNote.addView(note, noteLp);
+    identityContent.addView(privacyNote);
+    pages.addView(identityPage, new FrameLayout.LayoutParams(-1, -1));
+
+    systemScroll = new ScrollView(this);
+    systemScroll.setBackgroundColor(BACKGROUND);
     systemPage = column();
-    systemPage.setPadding(dp(18), dp(12), dp(18), dp(18));
-    scroll.addView(systemPage);
-    scroll.setVisibility(View.GONE);
-    pages.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
-    previewTab.setOnClickListener(
-        v -> {
-          previewPage.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
-          styleButton(previewTab, true);
-          styleButton(systemTab, false);
-          scroll.setVisibility(View.GONE);
-        });
-    systemTab.setOnClickListener(
-        v -> {
-          // Keep the preview surface laid out while the opaque system page covers it.
-          // GONE during camera startup can prevent SurfaceRequest completion.
-          previewPage.setImportantForAccessibility(
-              View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-          styleButton(previewTab, false);
-          styleButton(systemTab, true);
-          scroll.setVisibility(View.VISIBLE);
-        });
-    systemPage.addView(text("运行状态", 19, TEXT, true));
-    debugText = text("等待模型连接", 13, MUTED, false);
-    debugText.setTypeface(Typeface.MONOSPACE);
-    debugText.setTextSize(12);
-    debugText.setLineSpacing(dp(3), 1f);
-    debugText.setPadding(dp(14), dp(14), dp(14), dp(14));
-    debugText.setBackground(rounded(SURFACE, 16, OUTLINE));
-    systemPage.addView(debugText);
-    systemPage.addView(text("端到端时延 · 最近60帧", 12, MUTED, false));
+    systemPage.setPadding(dp(24), dp(8), dp(24), dp(24));
+    systemScroll.addView(systemPage);
+    pages.addView(systemScroll, new FrameLayout.LayoutParams(-1, -1));
+    buildSystemPage();
+
+    LinearLayout navigation = row();
+    navigation.setBackgroundColor(SURFACE);
+    navigation.setPadding(dp(16), dp(5), dp(16), dp(3));
+    String[] labels = {"识别", "身份", "实验"};
+    String[] icons = {"scan", "people", "lab"};
+    for (int i = 0; i < 3; i++) {
+      final int index = i;
+      LinearLayout item = column();
+      item.setGravity(Gravity.CENTER);
+      item.setClickable(true);
+      item.setFocusable(true);
+      item.setBackground(
+          new RippleDrawable(
+              ColorStateList.valueOf(0x19167A68), rounded(Color.TRANSPARENT, 16, 0), null));
+      navIcons[i] = new AppIcon(this, icons[i], MUTED);
+      item.addView(navIcons[i], new LinearLayout.LayoutParams(dp(24), dp(24)));
+      navLabels[i] = text(labels[i], 11, MUTED, false);
+      navLabels[i].setGravity(Gravity.CENTER);
+      item.addView(navLabels[i]);
+      navItems[i] = item;
+      item.setOnClickListener(v -> selectPage(index));
+      navigation.addView(item, new LinearLayout.LayoutParams(0, dp(landscape ? 49 : 61), 1));
+    }
+    root.addView(navigation);
+    refreshIdentities();
+    selectPage(0);
+  }
+
+  private void buildSystemPage() {
+    systemPage.addView(text("观察运行状态，比较不同配置", 13, MUTED, false));
+    LinearLayout performance = column();
+    performance.setPadding(dp(20), dp(18), dp(20), dp(16));
+    performance.setBackground(rounded(0xFF153C33, 24, 0));
+    performance.addView(text("端到端时延", 12, 0xFFBED1CA, false));
+    e2eValue = text("— ms", 36, Color.WHITE, true);
+    performance.addView(e2eValue);
+    LinearLayout stats = row();
+    fpsValue = text("有效帧率  — FPS", 12, 0xFFD2E3DB, false);
+    queueValue = text("在途任务  0 / 1", 12, 0xFFD2E3DB, false);
+    stats.addView(fpsValue, new LinearLayout.LayoutParams(0, -2, 1));
+    stats.addView(queueValue);
+    performance.addView(stats);
     chart = new LatencyChart(this);
-    chart.setBackground(rounded(SURFACE, 14, OUTLINE));
-    systemPage.addView(chart, new LinearLayout.LayoutParams(-1, dp(74)));
-    systemPage.addView(text("对照配置", 19, TEXT, true));
-    dualOption = new CheckBox(this);
-    dualOption.setText("独立 AI 进程（关闭即单进程）");
-    dualOption.setChecked(config.dualProcess);
-    systemPage.addView(dualOption);
+    performance.addView(chart, new LinearLayout.LayoutParams(-1, dp(66)));
+    performance.addView(text("最近 60 帧", 10, 0xFF9AB7AC, false));
+    LinearLayout.LayoutParams panelLp = new LinearLayout.LayoutParams(-1, -2);
+    panelLp.setMargins(0, dp(16), 0, dp(16));
+    systemPage.addView(performance, panelLp);
+    connectionText = text("模型加载中", 12, ACCENT, true);
+    systemPage.addView(connectionText);
+    metricsText = text("检测 —   活体 —   识别 —", 12, MUTED, false);
+    systemPage.addView(metricsText);
+    debugText = text("等待模型连接", 12, MUTED, false);
+    debugText.setTypeface(Typeface.MONOSPACE);
+    debugText.setLineSpacing(dp(3), 1);
+    debugText.setPadding(dp(14), dp(14), dp(14), dp(14));
+    debugText.setBackground(rounded(SURFACE, 16, 0));
+    debugText.setVisibility(View.GONE);
+    Button details = button("查看线程与 IPC");
+    systemPage.addView(details);
+    systemPage.addView(debugText);
+    details.setOnClickListener(
+        v -> {
+          boolean open = debugText.getVisibility() != View.VISIBLE;
+          debugText.setVisibility(open ? View.VISIBLE : View.GONE);
+          details.setText(open ? "收起线程与 IPC" : "查看线程与 IPC");
+        });
+    sectionTitle("推理配置", "调整后点击应用，重新加载模型");
+    configBody = column();
+    configBody.setPadding(dp(16), dp(6), dp(16), dp(10));
+    configBody.setBackground(rounded(SURFACE, 20, 0));
+    systemPage.addView(configBody);
+    dualOption = toggle("独立 AI 进程", "关闭后使用单进程", config.dualProcess);
     threadOption =
         spinner(
-            "ORT 每模型推理线程",
+            "每模型线程",
             new String[] {"1", "2", "4"},
             config.threads == 1 ? 0 : config.threads == 2 ? 1 : 2);
     capacityOption =
         spinner(
-            "在途任务上限（1=及时丢帧，8=排队对照）",
+            "在途任务上限",
             new String[] {"1", "2", "8"},
             config.capacity == 1 ? 0 : config.capacity == 2 ? 1 : 2);
-    sizeOption =
-        spinner("SCRFD 输入边长", new String[] {"320", "640"}, config.detectorSize == 320 ? 0 : 1);
-    int8Option = new CheckBox(this);
-    int8Option.setText("EdgeFace 动态 INT8（MatMul/Gemm）");
-    int8Option.setChecked(config.int8);
-    systemPage.addView(int8Option);
-    similarityOption = number("身份余弦阈值（需按教学数据校准）", config.similarityThreshold);
-    liveOption = number("活体分数阈值（需按设备校准）", config.liveThreshold);
-    Button apply = button("应用配置并重新加载模型");
+    sizeOption = spinner("检测输入边长", new String[] {"320", "640"}, config.detectorSize == 320 ? 0 : 1);
+    int8Option = toggle("INT8 量化", "EdgeFace · 动态量化", config.int8);
+    similarityOption = number("身份匹配阈值", config.similarityThreshold);
+    liveOption = number("活体分数阈值", config.liveThreshold);
+    Button apply = button("应用配置");
     styleButton(apply, true);
-    systemPage.addView(apply);
+    configBody.addView(apply);
     apply.setOnClickListener(v -> applyConfig());
-    systemPage.addView(text("实验记录", 19, TEXT, true));
+    sectionTitle("实验记录", "为这次运行选择场景，保存 30 秒数据");
+    configBody = column();
+    configBody.setPadding(dp(16), dp(6), dp(16), dp(10));
+    configBody.setBackground(rounded(SURFACE, 20, 0));
+    systemPage.addView(configBody);
     scenarioOption =
         spinner(
-            "场景标签",
+            "场景",
             new String[] {
               "unlabelled",
               "emulator_replay",
@@ -332,11 +441,11 @@ public final class MainActivity extends ComponentActivity {
               "screen_video"
             },
             0);
-    runText = text("未开始记录；原始事件始终保存在应用私有目录。", 12, MUTED, false);
-    systemPage.addView(runText);
+    runText = text("准备就绪后开始记录", 12, MUTED, false);
+    configBody.addView(runText);
     recordButton = button("开始一次30秒记录");
     styleButton(recordButton, true);
-    systemPage.addView(recordButton);
+    configBody.addView(recordButton);
     recordButton.setOnClickListener(
         v -> {
           if (recording) stopRecord();
@@ -350,7 +459,141 @@ public final class MainActivity extends ComponentActivity {
           if (current != null) current.crashService();
         });
     systemPage.addView(
-        text("仅离线教学使用。模板在本机加密保存，可删除。应用没有网络权限。活体分数不是安全认证；阈值和误判须在真实场景记录。", 12, MUTED, false));
+        text(
+            "FaceLab  "
+                + edu.swu.facelab.BuildConfig.VERSION_NAME
+                + "  ·  操作系统综合实验\n仅用于离线教学，活体结果不作为安全认证。",
+            11,
+            MUTED,
+            false));
+  }
+
+  private void selectPage(int index) {
+    selectedPage = index;
+    pageBack.setEnabled(index != 0);
+    // Keep the CameraX surface laid out beneath the opaque secondary pages.
+    previewPage.setImportantForAccessibility(
+        index == 0
+            ? View.IMPORTANT_FOR_ACCESSIBILITY_AUTO
+            : View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+    identityPage.setVisibility(index == 1 ? View.VISIBLE : View.GONE);
+    systemScroll.setVisibility(index == 2 ? View.VISIBLE : View.GONE);
+    pageTitle.setText(index == 0 ? "FaceLab" : index == 1 ? "身份" : "实验");
+    for (int i = 0; i < 3; i++) {
+      navIcons[i].setColor(index == i ? ACCENT : MUTED);
+      navLabels[i].setTextColor(index == i ? ACCENT : MUTED);
+      navLabels[i].setTypeface(null, index == i ? Typeface.BOLD : Typeface.NORMAL);
+      navItems[i].setSelected(index == i);
+      navItems[i].setContentDescription(new String[] {"识别", "身份", "实验"}[i]);
+    }
+    if (index == 1) refreshIdentities();
+  }
+
+  @Override
+  protected void onSaveInstanceState(Bundle out) {
+    out.putInt("page", selectedPage);
+    super.onSaveInstanceState(out);
+  }
+
+  private void refreshIdentities() {
+    if (identityList == null) return;
+    identityList.removeAllViews();
+    List<String> names = templates.names();
+    identityList.setGravity(names.isEmpty() ? Gravity.CENTER : Gravity.TOP);
+    identityCount.setText(names.isEmpty() ? "你的本地身份库" : names.size() + " 个身份 · 仅在本机可用");
+    if (names.isEmpty()) {
+      LinearLayout empty = column();
+      empty.setGravity(Gravity.CENTER);
+      empty.setPadding(dp(18), dp(48), dp(18), dp(48));
+      FrameLayout illustration = new FrameLayout(this);
+      illustration.setBackground(rounded(0xFFE2EDE7, 56, 0));
+      illustration.addView(
+          new AppIcon(this, "people", ACCENT),
+          new FrameLayout.LayoutParams(dp(44), dp(44), Gravity.CENTER));
+      empty.addView(illustration, new LinearLayout.LayoutParams(dp(104), dp(104)));
+      TextView title = text("还没有录入身份", 21, TEXT, true);
+      title.setGravity(Gravity.CENTER);
+      title.setPadding(0, dp(24), 0, dp(8));
+      empty.addView(title);
+      TextView explanation = text("录入后，镜头前即可识别熟悉的面孔。", 13, MUTED, false);
+      explanation.setGravity(Gravity.CENTER);
+      empty.addView(explanation);
+      Button add = button("去录入人脸");
+      styleButton(add, true);
+      empty.addView(add);
+      add.setOnClickListener(v -> selectPage(0));
+      identityList.addView(empty, new LinearLayout.LayoutParams(-1, -2));
+    } else {
+      for (String name : names) {
+        LinearLayout item = row();
+        item.setGravity(Gravity.CENTER_VERTICAL);
+        item.setPadding(dp(14), dp(12), dp(10), dp(12));
+        item.setBackground(rounded(SURFACE, 18, 0));
+        TextView avatar =
+            text(
+                name.substring(0, name.offsetByCodePoints(0, 1)).toUpperCase(Locale.ROOT),
+                21,
+                ACCENT,
+                true);
+        avatar.setGravity(Gravity.CENTER);
+        avatar.setBackground(rounded(0xFFE4F0EA, 16, 0));
+        item.addView(avatar, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        LinearLayout description = column();
+        description.addView(text(name, 16, TEXT, true));
+        description.addView(text("本机加密保存", 11, MUTED, false));
+        LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(0, -2, 1);
+        labelLp.setMargins(dp(14), 0, dp(6), 0);
+        item.addView(description, labelLp);
+        View remove = iconButton("trash", "删除 " + name, MUTED, Color.TRANSPARENT);
+        item.addView(remove, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        remove.setOnClickListener(v -> confirmDelete(name));
+        LinearLayout.LayoutParams itemLp = new LinearLayout.LayoutParams(-1, -2);
+        itemLp.setMargins(0, dp(12), 0, 0);
+        identityList.addView(item, itemLp);
+      }
+      Button add = button("添加新身份");
+      identityList.addView(add);
+      add.setOnClickListener(v -> selectPage(0));
+    }
+  }
+
+  private View iconButton(String icon, String description, int color, int fill) {
+    FrameLayout view = new FrameLayout(this);
+    view.setContentDescription(description);
+    view.setClickable(true);
+    view.setFocusable(true);
+    view.setBackground(
+        new RippleDrawable(ColorStateList.valueOf(0x22167A68), rounded(fill, 24, 0), null));
+    view.addView(
+        new AppIcon(this, icon, color),
+        new FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER));
+    return view;
+  }
+
+  private void sectionTitle(String title, String subtitle) {
+    TextView heading = text(title, 18, TEXT, true);
+    heading.setPadding(0, dp(18), 0, dp(4));
+    systemPage.addView(heading);
+    TextView sub = text(subtitle, 12, MUTED, false);
+    sub.setPadding(0, 0, 0, dp(12));
+    systemPage.addView(sub);
+  }
+
+  private Switch toggle(String title, String subtitle, boolean checked) {
+    LinearLayout line = row();
+    line.setGravity(Gravity.CENTER_VERTICAL);
+    line.setPadding(0, dp(10), 0, dp(10));
+    LinearLayout label = column();
+    label.addView(text(title, 14, TEXT, false));
+    label.addView(text(subtitle, 11, MUTED, false));
+    line.addView(label, new LinearLayout.LayoutParams(0, -2, 1));
+    Switch toggle = new Switch(this);
+    toggle.setContentDescription(title);
+    toggle.setChecked(checked);
+    toggle.setButtonTintList(ColorStateList.valueOf(ACCENT));
+    line.addView(toggle, new LinearLayout.LayoutParams(dp(52), dp(48)));
+    configBody.addView(line);
+    return toggle;
   }
 
   private void startClient() {
@@ -545,12 +788,16 @@ public final class MainActivity extends ComponentActivity {
       TemplateStore.Match match =
           latestFeature == null ? null : templates.match(latestFeature, config.similarityThreshold);
       cosine = match == null ? -1 : match.score;
-      identityText.setText(liveStable && match != null ? match.name : "等待活体确认");
-      liveText.setText(
+      boolean known = liveStable && match != null && match.score >= config.similarityThreshold;
+      identityText.setText(liveStable ? (known ? match.name : "尚未录入的面孔") : "正在确认活体");
+      liveText.setText(liveStable ? (known ? "已匹配本机身份" : "录入身份，下次见面即可认出你") : "请保持正面，等待检测完成");
+      statusChip.setText(liveStable ? "✓ 活体通过" : "检测中");
+      statusChip.setTextColor(liveStable ? ACCENT : MUTED);
+      statusChip.setBackground(rounded(liveStable ? 0xFFE0EFE7 : 0xFFE6ECE9, 16, 0));
+      resultHint.setText(
           String.format(
               Locale.US,
-              "%s  ·  活体 %.3f  ·  余弦 %s",
-              liveStable ? "活体通过" : "活体未通过 / 稳定中 " + liveWindow.samples() + "/5",
+              "活体 %.3f · 余弦 %s",
               latestLiveScore,
               match == null || match.score < 0
                   ? "—"
@@ -558,17 +805,21 @@ public final class MainActivity extends ComponentActivity {
     } else {
       resetIdentity();
       identityText.setText(faces == 0 ? "未检测到人脸" : "检测到多张人脸");
-      liveText.setText(faces == 0 ? "请正视前置摄像头" : "请仅保留一张人脸后再注册或识别");
+      liveText.setText(faces == 0 ? "请正视前置摄像头" : "请仅保留一张人脸后再录入或识别");
+      statusChip.setText(faces == 0 ? "等待画面" : "多人入镜");
+      statusChip.setTextColor(MUTED);
+      statusChip.setBackground(rounded(0xFFE6ECE9, 16, 0));
     }
     metricsText.setText(
         String.format(
             Locale.US,
-            "检测 %.1f / 活体 %.1f / 识别 %.1f ms\n端到端 %.1f ms  ·  有效 %.1f FPS",
+            "检测 %.1f / 活体 %.1f / 识别 %.1f ms\n活体分数 %.3f  ·  身份余弦 %s",
             result.getDouble("detect_ms"),
             result.getDouble("pad_ms"),
             result.getDouble("recognize_ms"),
-            lastE2e,
-            fps));
+            latestLiveScore,
+            cosine < 0 ? "—" : String.format(Locale.US, "%.3f", cosine)));
+    e2eValue.setText(String.format(Locale.US, "%.0f ms", lastE2e));
     chart.push((float) lastE2e);
     String measuredRun = result.getString("run_id", "preview");
     log.event(
@@ -621,52 +872,118 @@ public final class MainActivity extends ComponentActivity {
     liveStable = false;
     latestLiveScore = -1;
     if (overlay != null) overlay.clear();
+    if (statusChip != null) {
+      statusChip.setText("等待画面");
+      statusChip.setTextColor(MUTED);
+      statusChip.setBackground(rounded(0xFFE6ECE9, 16, 0));
+    }
+  }
+
+  private Dialog sheet(String title, String subtitle, LinearLayout content) {
+    Dialog dialog = new Dialog(this);
+    dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+    LinearLayout body = column();
+    body.setPadding(dp(24), dp(12), dp(24), dp(24));
+    body.setBackground(rounded(SURFACE, 28, 0));
+    View handle = new View(this);
+    handle.setBackground(rounded(0xFFD5DED9, 3, 0));
+    LinearLayout.LayoutParams handleLp = new LinearLayout.LayoutParams(dp(32), dp(4));
+    handleLp.gravity = Gravity.CENTER_HORIZONTAL;
+    handleLp.bottomMargin = dp(12);
+    body.addView(handle, handleLp);
+    LinearLayout heading = row();
+    heading.setGravity(Gravity.CENTER_VERTICAL);
+    heading.addView(text(title, 23, TEXT, true), new LinearLayout.LayoutParams(0, -2, 1));
+    View close = iconButton("close", "关闭", MUTED, BACKGROUND);
+    heading.addView(close, new LinearLayout.LayoutParams(dp(44), dp(44)));
+    close.setOnClickListener(v -> dialog.dismiss());
+    body.addView(heading);
+    TextView description = text(subtitle, 13, MUTED, false);
+    description.setPadding(0, dp(6), 0, dp(20));
+    body.addView(description);
+    body.addView(content);
+    ScrollView scroll = new ScrollView(this);
+    scroll.setFillViewport(true);
+    scroll.addView(body);
+    dialog.setContentView(scroll);
+    Window window = dialog.getWindow();
+    if (window != null) {
+      window.setBackgroundDrawableResource(android.R.color.transparent);
+      window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+      window.setDimAmount(.35f);
+      window.setGravity(Gravity.BOTTOM);
+      window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+    }
+    dialog.setOnShowListener(
+        v -> {
+          Window shown = dialog.getWindow();
+          if (shown != null) {
+            int available = getResources().getDisplayMetrics().widthPixels;
+            shown.setLayout(Math.min(available, dp(520)), -2);
+          }
+        });
+    return dialog;
   }
 
   private void register() {
     if (!liveStable
         || latestFeature == null
         || SystemClock.elapsedRealtime() - lastResultMs > 1500) {
-      error("注册需要当前单人脸并通过连续帧活体确认");
+      error("请先让单张人脸通过活体检测");
       return;
     }
     float[] feature = latestFeature.clone();
     LinearLayout content = column();
-    content.setPadding(dp(20), 0, dp(20), 0);
+    content.addView(text("身份名称", 12, MUTED, true));
     EditText name = new EditText(this);
-    name.setHint("本地身份名称（1至24字）");
-    content.addView(name);
+    name.setHint("为这个面孔起个名字");
+    name.setSingleLine(true);
+    name.setTextSize(16);
+    name.setTextColor(TEXT);
+    name.setHintTextColor(MUTED);
+    name.setPadding(dp(16), 0, dp(16), 0);
+    name.setBackground(rounded(BACKGROUND, 14, OUTLINE));
+    content.addView(name, new LinearLayout.LayoutParams(-1, dp(54)));
     CheckBox consent = new CheckBox(this);
-    consent.setText("本人同意在本机保存人脸特征用于课程实验，可随时删除");
+    consent.setText("本人同意在本机保存人脸特征，可随时删除");
+    consent.setTextSize(13);
+    consent.setTextColor(MUTED);
+    consent.setButtonTintList(ColorStateList.valueOf(ACCENT));
+    consent.setPadding(0, dp(12), 0, dp(12));
     content.addView(consent);
-    AlertDialog dialog =
-        new AlertDialog.Builder(this)
-            .setTitle("注册本地身份")
-            .setView(content)
-            .setNegativeButton("取消", null)
-            .setPositiveButton("注册", null)
-            .create();
-    dialog.setOnShowListener(
-        v ->
-            dialog
-                .getButton(AlertDialog.BUTTON_POSITIVE)
-                .setOnClickListener(
-                    button -> {
-                      if (!consent.isChecked()) {
-                        error("请先确认本人同意");
-                        return;
-                      }
-                      String label = name.getText().toString().trim();
-                      if (templates.names().contains(label)) {
-                        new AlertDialog.Builder(this)
-                            .setTitle("同名模板已存在")
-                            .setMessage("是否用本次特征覆盖？")
-                            .setNegativeButton("取消", null)
-                            .setPositiveButton("确认覆盖", (d, w) -> saveTemplate(label, feature, true))
-                            .show();
-                      } else saveTemplate(label, feature, false);
-                      dialog.dismiss();
-                    }));
+    TextView validation = text("", 12, 0xFFB4483E, false);
+    validation.setVisibility(View.GONE);
+    content.addView(validation);
+    consent.setOnCheckedChangeListener(
+        (view, checked) -> {
+          if (checked) validation.setVisibility(View.GONE);
+        });
+    Button save = button("确认录入");
+    styleButton(save, true);
+    content.addView(save);
+    Dialog dialog = sheet("录入身份", "保存当前人脸特征，用于这台设备上的身份识别。", content);
+    save.setOnClickListener(
+        v -> {
+          String label = name.getText().toString().trim();
+          if (!consent.isChecked()) {
+            validation.setText("请先勾选同意保存人脸特征");
+            validation.setVisibility(View.VISIBLE);
+            return;
+          }
+          if (label.isEmpty() || label.length() > 24) {
+            name.setError("请输入 1 至 24 字的名称");
+            return;
+          }
+          if (templates.names().contains(label)) {
+            new AlertDialog.Builder(this)
+                .setTitle("替换已有身份？")
+                .setMessage("“" + label + "”已存在，将用当前人脸特征更新它。")
+                .setNegativeButton("取消", null)
+                .setPositiveButton("确认替换", (d, w) -> saveTemplate(label, feature, true))
+                .show();
+          } else saveTemplate(label, feature, false);
+          dialog.dismiss();
+        });
     dialog.show();
   }
 
@@ -675,7 +992,11 @@ public final class MainActivity extends ComponentActivity {
         () -> {
           try {
             templates.register(name, feature, replace, config.similarityThreshold);
-            main.post(() -> error("本地模板已保存"));
+            main.post(
+                () -> {
+                  refreshIdentities();
+                  error("身份已保存");
+                });
             log.event(
                 "template_saved", 0, Map.of("count", templates.names().size(), "consent", true));
           } catch (Exception e) {
@@ -684,39 +1005,36 @@ public final class MainActivity extends ComponentActivity {
         });
   }
 
-  private void delete() {
-    List<String> names = templates.names();
-    if (names.isEmpty()) {
-      error("暂无本地模板");
-      return;
-    }
-    new AlertDialog.Builder(this)
-        .setTitle("删除本地模板")
-        .setItems(
-            names.toArray(new String[0]),
-            (dialog, index) ->
-                new AlertDialog.Builder(this)
-                    .setTitle("确认删除")
-                    .setMessage(names.get(index))
-                    .setNegativeButton("取消", null)
-                    .setPositiveButton(
-                        "删除",
-                        (d, w) ->
-                            storage.execute(
-                                () -> {
-                                  try {
-                                    templates.delete(names.get(index));
-                                    main.post(
-                                        () -> {
-                                          resetIdentity();
-                                          error("模板已删除");
-                                        });
-                                  } catch (Exception e) {
-                                    main.post(() -> error(e.getMessage()));
-                                  }
-                                }))
-                    .show())
-        .show();
+  private void confirmDelete(String name) {
+    LinearLayout content = column();
+    Button remove = button("删除身份");
+    remove.setTextColor(Color.WHITE);
+    remove.setBackground(
+        new RippleDrawable(ColorStateList.valueOf(0x22FFFFFF), rounded(0xFFB95046, 16, 0), null));
+    content.addView(remove);
+    Button cancel = button("保留身份");
+    content.addView(cancel);
+    Dialog dialog = sheet("删除这个身份？", "“" + name + "”的人脸特征将从本机移除。之后可以重新录入。", content);
+    cancel.setOnClickListener(v -> dialog.dismiss());
+    remove.setOnClickListener(
+        v -> {
+          dialog.dismiss();
+          storage.execute(
+              () -> {
+                try {
+                  templates.delete(name);
+                  main.post(
+                      () -> {
+                        resetIdentity();
+                        refreshIdentities();
+                        error("身份已删除");
+                      });
+                } catch (Exception e) {
+                  main.post(() -> error(e.getMessage()));
+                }
+              });
+        });
+    dialog.show();
   }
 
   private void applyConfig() {
@@ -832,6 +1150,8 @@ public final class MainActivity extends ComponentActivity {
                     / Math.max(1, now - tickTime);
             processedAtLastTick = current.processed.get();
             tickTime = now;
+            fpsValue.setText(String.format(Locale.US, "有效帧率  %.1f FPS", fps));
+            queueValue.setText("在途任务  " + current.gate.inFlight() + " / " + config.capacity);
             debugText.setText(
                 String.format(
                     Locale.US,
@@ -969,58 +1289,72 @@ public final class MainActivity extends ComponentActivity {
   private void styleButton(Button button, boolean primary) {
     button.setBackground(
         new RippleDrawable(
-            ColorStateList.valueOf(0x3355DFC2),
-            rounded(primary ? ACCENT : SURFACE, 14, primary ? 0 : OUTLINE),
-            null));
-    button.setTextColor(primary ? BACKGROUND : TEXT);
+            ColorStateList.valueOf(0x3355DFC2), rounded(primary ? ACCENT : SURFACE, 16, 0), null));
+    button.setTextColor(primary ? Color.WHITE : TEXT);
   }
 
   private Button button(String label) {
     Button v = new Button(this);
     v.setText(label);
-    v.setTextSize(14);
+    v.setTextSize(15);
     v.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
     v.setAllCaps(false);
     v.setStateListAnimator(null);
     v.setElevation(0);
     v.setMinHeight(dp(48));
     v.setPadding(dp(12), dp(8), dp(12), dp(8));
-    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(48));
-    params.setMargins(0, dp(7), 0, dp(7));
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(52));
+    params.setMargins(0, dp(14), 0, dp(4));
     v.setLayoutParams(params);
     styleButton(v, false);
     return v;
   }
 
+  private LinearLayout formRow(String label) {
+    LinearLayout line = row();
+    line.setGravity(Gravity.CENTER_VERTICAL);
+    line.setPadding(0, dp(4), 0, dp(4));
+    line.addView(text(label, 14, TEXT, false), new LinearLayout.LayoutParams(0, -2, 1));
+    configBody.addView(line);
+    return line;
+  }
+
   private Spinner spinner(String label, String[] choices, int selected) {
-    systemPage.addView(text(label, 12, MUTED, false));
+    LinearLayout line = formRow(label);
     Spinner v = new Spinner(this);
     ArrayAdapter<String> adapter =
         new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, choices);
     adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-    v.setBackground(rounded(SURFACE, 12, OUTLINE));
-    v.setPadding(dp(12), 0, dp(8), 0);
     v.setAdapter(adapter);
     v.setSelection(selected);
-    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(46));
-    params.setMargins(0, dp(3), 0, dp(10));
-    systemPage.addView(v, params);
+    v.setBackground(rounded(BACKGROUND, 10, 0));
+    v.setPadding(dp(10), 0, dp(24), 0);
+    v.setContentDescription(label);
+    FrameLayout box = new FrameLayout(this);
+    box.addView(v, new FrameLayout.LayoutParams(-1, -1));
+    AppIcon arrow = new AppIcon(this, "arrow", MUTED);
+    arrow.setRotation(90);
+    FrameLayout.LayoutParams arrowLp =
+        new FrameLayout.LayoutParams(dp(14), dp(14), Gravity.END | Gravity.CENTER_VERTICAL);
+    arrowLp.rightMargin = dp(8);
+    box.addView(arrow, arrowLp);
+    line.addView(box, new LinearLayout.LayoutParams(dp(label.equals("场景") ? 195 : 100), dp(48)));
     return v;
   }
 
   private EditText number(String label, float value) {
-    systemPage.addView(text(label, 12, MUTED, false));
+    LinearLayout line = formRow(label);
     EditText v = new EditText(this);
     v.setInputType(
         android.text.InputType.TYPE_CLASS_NUMBER | android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL);
     v.setText(Float.toString(value));
     v.setTextSize(14);
     v.setTextColor(TEXT);
-    v.setBackground(rounded(SURFACE, 12, OUTLINE));
-    v.setPadding(dp(14), dp(8), dp(14), dp(8));
-    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(48));
-    params.setMargins(0, dp(3), 0, dp(10));
-    systemPage.addView(v, params);
+    v.setGravity(Gravity.CENTER);
+    v.setSelectAllOnFocus(true);
+    v.setContentDescription(label);
+    v.setBackground(rounded(BACKGROUND, 10, 0));
+    line.addView(v, new LinearLayout.LayoutParams(dp(100), dp(48)));
     return v;
   }
 }

@@ -1,0 +1,11 @@
+{
+  "configuration_reload": "PASS",
+  "threads_applied": [
+    1,
+    2
+  ],
+  "recording": "PASS",
+  "run_id": "run-1793855978796",
+  "scenario": "emulator_replay",
+  "scope": "UI configuration and recording smoke test, not part of historical performance comparison"
+}

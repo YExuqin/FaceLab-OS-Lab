@@ -11,6 +11,7 @@ public final class FaceOverlay extends View {
   private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
   private float[] rows = new float[0];
   private int imageWidth = 1, imageHeight = 1;
+  private boolean details;
 
   public FaceOverlay(Context context) {
     super(context);
@@ -29,6 +30,11 @@ public final class FaceOverlay extends View {
     invalidate();
   }
 
+  public void setDetails(boolean visible) {
+    details = visible;
+    invalidate();
+  }
+
   @Override
   protected void onDraw(Canvas canvas) {
     super.onDraw(canvas);
@@ -37,13 +43,24 @@ public final class FaceOverlay extends View {
     paint.setStrokeWidth(2 * getResources().getDisplayMetrics().density);
     paint.setTextSize(13 * getResources().getDisplayMetrics().scaledDensity);
     for (int i = 0; i + 14 < rows.length; i += 15) {
-      paint.setColor(Color.rgb(81, 224, 204));
+      paint.setColor(Color.rgb(180, 255, 217));
       paint.setStyle(Paint.Style.STROKE);
       float left = dx + (imageWidth - rows[i + 2]) * scale,
           top = dy + rows[i + 1] * scale,
           right = dx + (imageWidth - rows[i]) * scale,
           bottom = dy + rows[i + 3] * scale;
-      canvas.drawRoundRect(left, top, right, bottom, 10, 10, paint);
+      float d = getResources().getDisplayMetrics().density;
+      float corner = Math.min(22 * d, Math.min(right - left, bottom - top) / 4);
+      // Quiet corner brackets keep the face visible; diagnostic detail is opt-in.
+      canvas.drawLine(left, top + corner, left, top, paint);
+      canvas.drawLine(left, top, left + corner, top, paint);
+      canvas.drawLine(right - corner, top, right, top, paint);
+      canvas.drawLine(right, top, right, top + corner, paint);
+      canvas.drawLine(left, bottom - corner, left, bottom, paint);
+      canvas.drawLine(left, bottom, left + corner, bottom, paint);
+      canvas.drawLine(right - corner, bottom, right, bottom, paint);
+      canvas.drawLine(right, bottom, right, bottom - corner, paint);
+      if (!details) continue;
       paint.setStyle(Paint.Style.FILL);
       float density = getResources().getDisplayMetrics().density;
       canvas.drawText(

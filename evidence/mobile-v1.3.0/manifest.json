@@ -1,0 +1,327 @@
+[
+  {
+    "file": "app-lint.xml",
+    "bytes": 86,
+    "sha256": "c7a2290ec2f47fc454842b002f672d72342d094edd15317604457fa9bd748c89"
+  },
+  {
+    "file": "controls-check.json",
+    "bytes": 307,
+    "sha256": "41793f2039fc1eaff896fe5e936d496ff6990a44619fc802e257b41b01afab3f"
+  },
+  {
+    "file": "delete-confirmation.png",
+    "bytes": 122035,
+    "sha256": "efb8a0b8d857e06dd45431140cea9ca5c1f177d20b25aeeb34bd267a07fa1bd1"
+  },
+  {
+    "file": "enrollment-keyboard.png",
+    "bytes": 341603,
+    "sha256": "436d73ec89755156ad4c181bfded6ffe9a7a264cabc9b87468ae5343cbe6ce47"
+  },
+  {
+    "file": "enrollment.png",
+    "bytes": 697266,
+    "sha256": "fd3ffd52be8555103a465e8fcb758146c8ac6d192fc7e7fc650910ae7958f3ac"
+  },
+  {
+    "file": "events/ai-1793854948989-5148.jsonl",
+    "bytes": 166617,
+    "sha256": "55248573dcdb2a22a43c21fec984213dcdbddd917f972ec84fff730292a10119"
+  },
+  {
+    "file": "events/ai-1793854978908-5148.jsonl",
+    "bytes": 7795,
+    "sha256": "58242155665b16158ea9b4c89a7ea4c7867ec6f5f5de2916aa83dea1d567fe50"
+  },
+  {
+    "file": "events/ai-1793854980311-5148.jsonl",
+    "bytes": 26851,
+    "sha256": "549f33d7fb1c172e3a5e549770aa4dadccec881fccbf74cf5e5275f0f9c3534a"
+  },
+  {
+    "file": "events/ai-1793854983088-5148.jsonl",
+    "bytes": 22718,
+    "sha256": "83dde6cdae61b8eff2614d9ae40c05092289baede3907e93388271ef3630ee94"
+  },
+  {
+    "file": "events/ai-1793854986888-6611.jsonl",
+    "bytes": 44294,
+    "sha256": "5f5f91ad2555026e9340a6e942e5561a3c428d18844ffd43b5accf6195b2df26"
+  },
+  {
+    "file": "events/ai-1793855944940-9446.jsonl",
+    "bytes": 65056,
+    "sha256": "02ada6583b3de8bf90eea08ba07fa9965e988c0f0a53f9c92db505af3d8c0f54"
+  },
+  {
+    "file": "events/ai-1793855961374-9446.jsonl",
+    "bytes": 49154,
+    "sha256": "62cc9d93c2a8bb5b7eadba6abf695db9f14571161e24d8b61bcd52e1569b37d3"
+  },
+  {
+    "file": "events/ai-1793855967054-9446.jsonl",
+    "bytes": 2214618,
+    "sha256": "902cf0f527dddffffa871dee7bac5371d211a99feb5f21483f3c38a5652ad7e1"
+  },
+  {
+    "file": "events/ai-1793856586869-11091.jsonl",
+    "bytes": 162084,
+    "sha256": "e72930792a69ddd045859052ca5e8277ac1de2db69c6558ce4847c5f8c5e53a5"
+  },
+  {
+    "file": "events/ai-1793856618173-11091.jsonl",
+    "bytes": 10991,
+    "sha256": "df93a7191f939df52ff33f3f50a2bb7433ce7fa158930771ac1f1753256a0ee7"
+  },
+  {
+    "file": "events/ai-1793856620066-11091.jsonl",
+    "bytes": 27086,
+    "sha256": "2d3cb5cc5404ef4232bc005edb59bf7dfdc1345daea72418a20b70280d5768e7"
+  },
+  {
+    "file": "events/ai-1793856623049-11091.jsonl",
+    "bytes": 21924,
+    "sha256": "660f187a72b2f26564ac1a35abcff5f952124cf2e0736e5dc47587be93ef31ae"
+  },
+  {
+    "file": "events/ai-1793856627011-12496.jsonl",
+    "bytes": 43960,
+    "sha256": "5fed2d7aa4b1e2a9ac811fcd3acdc86798466f9e73a50742e18b053923b387c8"
+  },
+  {
+    "file": "events/ai-1793856649779-13405.jsonl",
+    "bytes": 70895,
+    "sha256": "c68f5b953017a214b5df1f14e093ef62c6727ea213a1eb3af80c7dcde54d1b4a"
+  },
+  {
+    "file": "events/ai-1793856667309-13405.jsonl",
+    "bytes": 53725,
+    "sha256": "5c671790bc74eaef32a33dfb547fb5f40b14808e678bc3e7d8c94f92601b854e"
+  },
+  {
+    "file": "events/ai-1793856673222-13405.jsonl",
+    "bytes": 905995,
+    "sha256": "b727d70a598b931a7fb85056a9fb75e203371e7dd7dfd32c5e1226a66eb132f3"
+  },
+  {
+    "file": "events/main-1793854948636-5128.jsonl",
+    "bytes": 579829,
+    "sha256": "8622f8f910e5f03b811586873b331c40f534810d303b80cd42ef69267c3de559"
+  },
+  {
+    "file": "events/main-1793854980285-5128.jsonl",
+    "bytes": 78099,
+    "sha256": "b7b14fb3dd4bd42e3f6f95e6efc12b38890289cc4a0318f6430e3ff57d4846a9"
+  },
+  {
+    "file": "events/main-1793854983057-5128.jsonl",
+    "bytes": 238746,
+    "sha256": "52a8598b895af4dbd867230536ec1a4f061efdb88ffe8709414bcb7cacf231bf"
+  },
+  {
+    "file": "events/main-1793855944568-9423.jsonl",
+    "bytes": 7143384,
+    "sha256": "94393bcb1d970ab6fc6bc0e1fbb6b3d70502da2eaea701c8e25f2cd47ab5650a"
+  },
+  {
+    "file": "events/main-1793856586453-11071.jsonl",
+    "bytes": 595171,
+    "sha256": "adbf0cf34c2224fa553d9810e1d7e9057f0c26d11bff42681e8b0a3fb6931616"
+  },
+  {
+    "file": "events/main-1793856620021-11071.jsonl",
+    "bytes": 80188,
+    "sha256": "71ff467d9837f93f497a98ed4663dd0e0b14951ed0a41566da48f3ef778fad0a"
+  },
+  {
+    "file": "events/main-1793856622997-11071.jsonl",
+    "bytes": 242448,
+    "sha256": "17ec00901ec3123d1f780633bade23eddd0e2377d3c4b9863a8ba25c93948b7f"
+  },
+  {
+    "file": "events/main-1793856649417-13384.jsonl",
+    "bytes": 3193732,
+    "sha256": "d089431089937c6518d549d23a8d6a3295d334a9ef23ee838958aadd796a7646"
+  },
+  {
+    "file": "experiment.png",
+    "bytes": 187516,
+    "sha256": "b9503963d466623ff6901c5eaee420390240b358b8602c9531e2e26c400eb89e"
+  },
+  {
+    "file": "final-preview.png",
+    "bytes": 824463,
+    "sha256": "db5120d7ffa5c32c5d0a546094e2992b85399799a027c075b4003b24144d5362"
+  },
+  {
+    "file": "identities-empty.png",
+    "bytes": 121034,
+    "sha256": "7b1772a1073257b439717a0acbd65bdf15816c3b1245896a62df1e4e9325dbfb"
+  },
+  {
+    "file": "identities-populated.png",
+    "bytes": 101918,
+    "sha256": "2ca5900db0c89e1ecba51f45d8bd61ef7eaea4dd8292f014b10e79adc0f8aab7"
+  },
+  {
+    "file": "landscape.png",
+    "bytes": 587677,
+    "sha256": "d142241d3595bf2e99e3f5890ec079b79e4fcc70a6a60d36ac48a5440851b45d"
+  },
+  {
+    "file": "large-text.png",
+    "bytes": 805933,
+    "sha256": "c8121b8a30195abe7aa1339a198aac4ce4ec335a3dbdc2609eb77ec0913156a3"
+  },
+  {
+    "file": "recognition-deleted.png",
+    "bytes": 824343,
+    "sha256": "aa1893531cbdee51b0053c1945dd33ab9740326600b912b0337992195827ea93"
+  },
+  {
+    "file": "recognition-enrolled.png",
+    "bytes": 824554,
+    "sha256": "997eef25ac2cfb2bbb57284c4b3ca78ee22865447eadd9894416025ad4151a50"
+  },
+  {
+    "file": "recognition-landmarks.png",
+    "bytes": 827118,
+    "sha256": "25eb18279cf71266cd0830ab63884cbffd065ea3ae6195bea644967187c7fe90"
+  },
+  {
+    "file": "recognition-unknown.png",
+    "bytes": 824331,
+    "sha256": "66443c9e828b5d8ce79a9d346d1fd20a02176bcc8e10d24aa1a81dc1d2a5da2d"
+  },
+  {
+    "file": "redesign-controls.log",
+    "bytes": 68,
+    "sha256": "53df7aa23d02246e2df9071bbc36cde66de40f4999f3256ba0e03d2760645691"
+  },
+  {
+    "file": "redesign-driver-build.log",
+    "bytes": 3202,
+    "sha256": "c89f0f69efaa5ae269489dd6b43a0de4ca1f5c13fac89c12fefb3874b456321a"
+  },
+  {
+    "file": "redesign-final-build.log",
+    "bytes": 5122,
+    "sha256": "2b70b4c683024516720cb5e3c9401752aa6efef4461ab09e2afe1038944a0e1b"
+  },
+  {
+    "file": "redesign-instrumentation.log",
+    "bytes": 5409,
+    "sha256": "bdb5fd71d7da666f17c2b28129f2f1031c174ab7236e7cca1bffde0995be00c6"
+  },
+  {
+    "file": "redesign-ui.log",
+    "bytes": 322,
+    "sha256": "9a9d47d661a853312501d970e5047e277cbef4cc7f202bb89864a0fb487b006c"
+  },
+  {
+    "file": "report-session/controls-check.json",
+    "bytes": 279,
+    "sha256": "05910b9930f322d41d93e3dab14488608cd51b73d3d05b920be550017aaecd52"
+  },
+  {
+    "file": "report-session/delete-confirmation.png",
+    "bytes": 122032,
+    "sha256": "38773047b0d4a9b44256e40d5061fbe887c8e1f45b3a952d45e30ccd36c302b5"
+  },
+  {
+    "file": "report-session/enrollment-keyboard.png",
+    "bytes": 341454,
+    "sha256": "bd24b7c04891bc7f6313ecd6b76fe5b6b6b8c98b3312d066d61581b250b4b461"
+  },
+  {
+    "file": "report-session/enrollment.png",
+    "bytes": 697100,
+    "sha256": "fc3673fb0cfed8e9178d868525b88700d32a67200e70c9ab061670ee24a763fc"
+  },
+  {
+    "file": "report-session/experiment.png",
+    "bytes": 186907,
+    "sha256": "6448d4f9f8b4634c4107e636fd21b8d8340128ba8e7366764a7e8f5f1a62d9d8"
+  },
+  {
+    "file": "report-session/final-preview.png",
+    "bytes": 824455,
+    "sha256": "2e24af4a5690e4a243b07cc6479446186cb943d30694522a0764b3ae5c169cdf"
+  },
+  {
+    "file": "report-session/identities-empty.png",
+    "bytes": 120878,
+    "sha256": "b68f993788b5749165a4b559d2d45971fb4cc0006f13776427cf08116a27c408"
+  },
+  {
+    "file": "report-session/identities-populated.png",
+    "bytes": 101789,
+    "sha256": "45cbc4413c628246e7e3787401baad2412b031d6c4db34cd434bc30297c51365"
+  },
+  {
+    "file": "report-session/landscape.png",
+    "bytes": 587611,
+    "sha256": "93776547a7c3f2031f1aa6dc64f394c24c204f2c0792f0512f16d9dda9ddbddf"
+  },
+  {
+    "file": "report-session/large-text.png",
+    "bytes": 806619,
+    "sha256": "01ca63a06cf4a14a0598ebc7e902761181da1ce8d68a621209fb185213ed3f75"
+  },
+  {
+    "file": "report-session/provenance.json",
+    "bytes": 269,
+    "sha256": "485c60b1110a4d11af8d723ceff80d31b781f31a2cbf112384a826de3e15a1ef"
+  },
+  {
+    "file": "report-session/recognition-deleted.png",
+    "bytes": 824303,
+    "sha256": "c0b27778c21ff9f3e229ef5e40e53a3d669635376f30a00ee122afc02e1b9344"
+  },
+  {
+    "file": "report-session/recognition-enrolled.png",
+    "bytes": 826108,
+    "sha256": "b267c6ffedb1b1763a40a44ea5d61e1cfadc18b83827d83421a089624e4411bc"
+  },
+  {
+    "file": "report-session/recognition-landmarks.png",
+    "bytes": 826988,
+    "sha256": "edc57a601107dc1f9b72774bfa77e2be43080fcfe1a9d6d4c2cb9d9e4dea8102"
+  },
+  {
+    "file": "report-session/recognition-unknown.png",
+    "bytes": 824174,
+    "sha256": "0eb7efacb756fbf9fc5017d0950742f15adfbaa6796a5bd2298037ee93583d8d"
+  },
+  {
+    "file": "report-session/ui-checks.json",
+    "bytes": 1880,
+    "sha256": "f95f17207a053c1c06b355eb5630414f1452ac475786b451bf65270c2c57cc74"
+  },
+  {
+    "file": "TEST-edu.swu.facelab.core.CoreTest.xml",
+    "bytes": 1863,
+    "sha256": "071fed5ad334bb033e368c90d3fd99210ad0c04e9e9c3f319ad5f56ba0287026"
+  },
+  {
+    "file": "ui-checks.json",
+    "bytes": 1882,
+    "sha256": "1fe4decf02adbce483ed1e9a6220feec7b40d86924e939cbeff2749c8b1ade17"
+  },
+  {
+    "file": "ui-driver-lint.xml",
+    "bytes": 86,
+    "sha256": "c7a2290ec2f47fc454842b002f672d72342d094edd15317604457fa9bd748c89"
+  },
+  {
+    "file": "validation.json",
+    "bytes": 905,
+    "sha256": "52531746a00c341c051a905d018901a2b28a4d23d0ca1c6fc1f6b974cba0fdeb"
+  },
+  {
+    "file": "version-map.json",
+    "bytes": 1919,
+    "sha256": "889bc6e66d2d8bfd2332e06eb08401c24a1da890cbd57253c8d23d11e237f38b"
+  }
+]

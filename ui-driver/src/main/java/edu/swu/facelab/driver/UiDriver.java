@@ -50,11 +50,30 @@ public final class UiDriver extends Instrumentation {
               break;
             }
         } else {
-          for (AccessibilityNodeInfo n : nodes)
-            if (args.getString("value", "").contentEquals(n.getText() == null ? "" : n.getText())) {
+          String value = args.getString("value", "");
+          // Prefer explicit descriptions on controls over a same-named form label.
+          for (AccessibilityNodeInfo n : nodes) {
+            if (value.contentEquals(
+                    n.getContentDescription() == null ? "" : n.getContentDescription())
+                && n.isClickable()) {
               selected = n;
               break;
             }
+          }
+          for (AccessibilityNodeInfo n : nodes) {
+            if (selected != null) break;
+            if (value.contentEquals(n.getText() == null ? "" : n.getText())
+                || value.contentEquals(
+                    n.getContentDescription() == null ? "" : n.getContentDescription())) {
+              AccessibilityNodeInfo candidate = n;
+              while (!candidate.isClickable() && candidate.getParent() != null)
+                candidate = candidate.getParent();
+              if (candidate.isClickable()) {
+                selected = candidate;
+                break;
+              }
+            }
+          }
         }
         if (selected == null)
           throw new IllegalArgumentException("Node not found: " + args.getString("value"));

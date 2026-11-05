@@ -1,0 +1,12 @@
+early_navigation_preserves_camera PASS
+back_returns_to_recognition PASS
+landmark_overlay_toggle PASS
+consent_required PASS
+enrollment_keyboard PASS
+enroll_and_identity_library PASS
+background_resume PASS
+landscape_layout PASS
+service_recovery PASS
+delete_and_restart PASS
+large_text PASS
+UI_CHECKS_COMPLETE 11

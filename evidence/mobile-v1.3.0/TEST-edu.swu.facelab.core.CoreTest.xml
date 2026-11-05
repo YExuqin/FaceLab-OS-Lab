@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="edu.swu.facelab.core.CoreTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-05T05:25:57" hostname="WIN-QGS4KNVR1SV" time="0.014">
+  <properties/>
+  <testcase name="normalizedFeaturesUseCosine" classname="edu.swu.facelab.core.CoreTest" time="0.004"/>
+  <testcase name="invalidThreadCountRejected" classname="edu.swu.facelab.core.CoreTest" time="0.001"/>
+  <testcase name="degenerateAlignmentRejected" classname="edu.swu.facelab.core.CoreTest" time="0.0"/>
+  <testcase name="trackChangeGapAndNoFaceResetVotes" classname="edu.swu.facelab.core.CoreTest" time="0.001"/>
+  <testcase name="emptyFeatureRejected" classname="edu.swu.facelab.core.CoreTest" time="0.001"/>
+  <testcase name="nmsKeepsStrongestAndDisjointFaces" classname="edu.swu.facelab.core.CoreTest" time="0.002"/>
+  <testcase name="alignmentRecoversRotationScaleAndTranslation" classname="edu.swu.facelab.core.CoreTest" time="0.0"/>
+  <testcase name="nonFiniteFeatureRejected" classname="edu.swu.facelab.core.CoreTest" time="0.0"/>
+  <testcase name="invalidNanThresholdRejected" classname="edu.swu.facelab.core.CoreTest" time="0.0"/>
+  <testcase name="touchingBoxesHaveZeroIntersection" classname="edu.swu.facelab.core.CoreTest" time="0.0"/>
+  <testcase name="stabilityNeedsFiveFramesAndCurrentPositive" classname="edu.swu.facelab.core.CoreTest" time="0.0"/>
+  <testcase name="softmaxUsesLiveClassOneWithoutOverflow" classname="edu.swu.facelab.core.CoreTest" time="0.001"/>
+  <testcase name="timeoutAndLateReplyCannotDoubleRelease" classname="edu.swu.facelab.core.CoreTest" time="0.0"/>
+  <testcase name="semaphorePreservesCapacityUnderConcurrentExceptions" classname="edu.swu.facelab.core.CoreTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

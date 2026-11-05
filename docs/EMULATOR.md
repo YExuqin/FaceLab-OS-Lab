@@ -21,7 +21,7 @@ Android 原生测试安装业务 APK 与 `app-debug-androidTest.apk`，运行：
 adb -s emulator-5554 shell am instrument -w -r edu.swu.facelab.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-当前1.2.1的8项Android测试覆盖四个 ONNX 资产执行、Messenger 独立服务进程、错误 JPEG 后许可恢复、RGBA 通道和步长、分阶段转换计时、模板加密/删除/篡改拒绝，以及公开图片的完整检测、PAD 和特征流水线。
+当前1.3.0的8项Android测试覆盖四个 ONNX 资产执行、Messenger 独立服务进程、错误 JPEG 后许可恢复、RGBA 通道和步长、分阶段转换计时、模板加密/删除/篡改拒绝，以及公开图片的完整检测、PAD 和特征流水线。
 
 外部 UI 工具位于 `ui-driver` 模块。它是独立测试 APK，使用 Android 框架 `UiAutomation` 操作正在运行的 FaceLab，不会像每次重新启动目标测试进程那样改变应用状态。正式使用只需安装业务 APK。
 
@@ -30,7 +30,7 @@ adb -s emulator-5554 install -r ui-driver-debug.apk
 adb -s emulator-5554 shell am instrument -w -r -e op dump edu.swu.facelab.driver/.UiDriver
 ```
 
-界面检查包括启动后立即切系统页、注册同意检查、测试标签注册与匹配、后台返回、横屏布局、AI 服务故障恢复、删除后重启。最终界面采用深色青绿风格，横屏将画面和结果并排显示。
+界面检查包括启动后立即切系统页、注册同意检查、测试标签注册与匹配、后台返回、横屏布局、AI 服务故障恢复、删除后重启。新版采用浅色页面、深绿主按钮和底部三入口。11项界面检查还覆盖键盘、系统返回、关键点开关和1.3倍字体。横屏将画面和结果并排显示，原始截图与结果位于 `evidence/mobile-v1.3.0/`。
 
 ## 对照实验
 
@@ -52,4 +52,4 @@ python tools/collect_device.py --serial emulator-5554 --output evidence/device -
 
 采集器通过本应用的 `run-as` 读取事件，不导出模板密文或特征。Perfetto 开启本应用的 Trace、调度和 Binder 事件。`trace-summary.json` 记录实际切片数量，`request-timeline.json` 通过请求编号配对一帧的应用事件。
 
-启动脚本会将公开样例复制到ASCII临时路径并校验哈希，兼容本机模拟器相机后端的路径限制。性能数据对应的v1.2.0 APK保存在验证工具目录；如需重现旧版本，使用专用AVD和 `adb install -r -d` 安装。当前演示及模板容量验证使用v1.2.1。
+启动脚本会将公开样例复制到ASCII临时路径并校验哈希，兼容本机模拟器相机后端的路径限制。性能数据对应的v1.2.0 APK保存在验证工具目录；如需重现旧版本，使用专用AVD和 `adb install -r -d` 安装。当前演示及交互验证使用v1.3.0。
