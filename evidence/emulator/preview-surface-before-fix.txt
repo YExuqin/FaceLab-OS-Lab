@@ -1,0 +1,27 @@
+--------- beginning of main
+11-05 00:49:46.959  3314  3354 D Camera2CameraImpl: {Camera@755e902[id=10]} Use case androidx.camera.core.Preview-d4d90c4e-9683-4c0d-b361-459f8f5bf1be206081887 ACTIVE
+11-05 00:49:46.959  3314  3354 D Camera2CameraImpl: {Camera@755e902[id=10]} Use case androidx.camera.core.ImageAnalysis-85476adc-16cb-4c73-a78e-2666de489375151924140 ACTIVE
+11-05 00:49:46.960  3314  3354 D Camera2CameraImpl: {Camera@755e902[id=10]} Use cases [androidx.camera.core.Preview-d4d90c4e-9683-4c0d-b361-459f8f5bf1be206081887, androidx.camera.core.ImageAnalysis-85476adc-16cb-4c73-a78e-2666de489375151924140] now ATTACHED
+11-05 00:49:46.961  3314  3354 D Camera2CameraImpl: {Camera@755e902[id=10]} Resetting Capture Session
+11-05 00:49:46.961  3314  3354 D Camera2CameraImpl: {Camera@755e902[id=10]} Skipping Capture Session state check due to current camera state: INITIALIZED and previous session status: false
+11-05 00:49:46.962  3314  3354 D Camera2CameraImpl: {Camera@755e902[id=10]} Releasing session in state INITIALIZED
+11-05 00:49:46.962  3314  3354 D Camera2CameraImpl: {Camera@755e902[id=10]} Attempting to force open the camera.
+11-05 00:49:46.962  3314  3354 D Camera2CameraImpl: {Camera@755e902[id=10]} Opening camera.
+11-05 00:49:46.962  3314  3354 D Camera2CameraImpl: {Camera@755e902[id=10]} Transitioning camera internal state: INITIALIZED --> OPENING
+11-05 00:49:46.968  3314  3354 D Camera2CameraImpl: {Camera@755e902[id=10]} Use case androidx.camera.core.Preview-d4d90c4e-9683-4c0d-b361-459f8f5bf1be206081887 ACTIVE
+11-05 00:49:46.970  3314  3354 D Camera2CameraImpl: {Camera@755e902[id=10]} Use case androidx.camera.core.ImageAnalysis-85476adc-16cb-4c73-a78e-2666de489375151924140 ACTIVE
+11-05 00:49:46.971  3314  3354 D Camera2CameraImpl: {Camera@755e902[id=10]} CameraDevice.onOpened()
+11-05 00:49:46.971  3314  3354 D Camera2CameraImpl: {Camera@755e902[id=10]} Transitioning camera internal state: OPENING --> OPENED
+11-05 00:49:51.982  3314  3354 D Camera2CameraImpl: {Camera@755e902[id=10]} Transitioning camera internal state: OPENED --> OPENED
+11-05 00:49:51.983  3314  3354 E Camera2CameraImpl: Unable to configure camera Camera@755e902[id=10]
+11-05 00:49:51.983  3314  3354 E Camera2CameraImpl: java.util.concurrent.TimeoutException: Future[androidx.camera.core.impl.utils.futures.ListFuture@b691a5b] is not done within 5000 ms.
+11-05 00:49:51.983  3314  3354 E Camera2CameraImpl: 	at androidx.camera.core.impl.utils.futures.Futures.lambda$makeTimeoutFuture$1(Futures.java:437)
+11-05 00:49:51.983  3314  3354 E Camera2CameraImpl: 	at androidx.camera.core.impl.utils.futures.Futures$$ExternalSyntheticLambda7.call(D8$$SyntheticClass:0)
+11-05 00:49:51.983  3314  3354 E Camera2CameraImpl: 	at androidx.camera.core.impl.utils.executor.HandlerScheduledExecutorService$HandlerScheduledFuture.run(HandlerScheduledExecutorService.java:243)
+11-05 00:49:51.983  3314  3354 E Camera2CameraImpl: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-05 00:49:51.983  3314  3354 E Camera2CameraImpl: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-05 00:49:51.983  3314  3354 E Camera2CameraImpl: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-05 00:49:51.983  3314  3354 E Camera2CameraImpl: 	at android.os.Looper.loop(Looper.java:317)
+11-05 00:49:51.983  3314  3354 E Camera2CameraImpl: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+11-05 00:49:51.983  3314  3354 D Camera2CameraImpl: {Camera@755e902[id=10]} Resetting Capture Session
+11-05 00:49:51.983  3314  3354 D Camera2CameraImpl: {Camera@755e902[id=10]} Releasing session in state OPENED

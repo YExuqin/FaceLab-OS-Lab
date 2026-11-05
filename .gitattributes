@@ -1,0 +1,2 @@
+# Preserve collected measurements and tool outputs byte-for-byte on every platform.
+evidence/** -text
