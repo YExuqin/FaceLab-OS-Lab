@@ -1,0 +1,82 @@
+[
+  {
+    "sample": "image_T1.jpg",
+    "config": "single_t2_q1_d320_fp32",
+    "faces": 1,
+    "live_score": 0.9994542002677917,
+    "fp32_pair_cosine": 1,
+    "detect_ms": 19.420885,
+    "pad_ms": 5.664365,
+    "recognize_ms": 4.970424
+  },
+  {
+    "sample": "image_T1.jpg",
+    "config": "single_t2_q1_d320_int8",
+    "faces": 1,
+    "live_score": 0.9994542002677917,
+    "fp32_pair_cosine": 0.9868240356445312,
+    "detect_ms": 15.07807,
+    "pad_ms": 4.217316,
+    "recognize_ms": 4.383147
+  },
+  {
+    "sample": "image_T1.jpg",
+    "config": "single_t2_q1_d640_fp32",
+    "faces": 1,
+    "live_score": 0.9996585845947266,
+    "fp32_pair_cosine": 1,
+    "detect_ms": 43.673632,
+    "pad_ms": 6.072912,
+    "recognize_ms": 4.39817
+  },
+  {
+    "sample": "image_T1.jpg",
+    "config": "single_t2_q1_d640_int8",
+    "faces": 1,
+    "live_score": 0.9996585845947266,
+    "fp32_pair_cosine": 0.9868234395980835,
+    "detect_ms": 46.749068,
+    "pad_ms": 7.383325,
+    "recognize_ms": 4.485105
+  },
+  {
+    "sample": "image_F1.jpg",
+    "config": "single_t2_q1_d320_fp32",
+    "faces": 1,
+    "live_score": 0.0018520038574934006,
+    "fp32_pair_cosine": 1,
+    "detect_ms": 17.732571,
+    "pad_ms": 4.972089,
+    "recognize_ms": 4.513922
+  },
+  {
+    "sample": "image_F1.jpg",
+    "config": "single_t2_q1_d320_int8",
+    "faces": 1,
+    "live_score": 0.0018520038574934006,
+    "fp32_pair_cosine": 0.9865517616271973,
+    "detect_ms": 13.810402,
+    "pad_ms": 4.392229,
+    "recognize_ms": 4.37442
+  },
+  {
+    "sample": "image_F1.jpg",
+    "config": "single_t2_q1_d640_fp32",
+    "faces": 1,
+    "live_score": 0.007125378120690584,
+    "fp32_pair_cosine": 1,
+    "detect_ms": 37.492882,
+    "pad_ms": 9.713739,
+    "recognize_ms": 4.326961
+  },
+  {
+    "sample": "image_F1.jpg",
+    "config": "single_t2_q1_d640_int8",
+    "faces": 1,
+    "live_score": 0.007125378120690584,
+    "fp32_pair_cosine": 0.9783012866973877,
+    "detect_ms": 37.581347,
+    "pad_ms": 5.296018,
+    "recognize_ms": 3.891814
+  }
+]

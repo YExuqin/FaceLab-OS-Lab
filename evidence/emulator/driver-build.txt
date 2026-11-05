@@ -1,0 +1,64 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.overridePathCheck=true' is experimental.
+The current default is 'false'.
+
+> Task :ui-driver:preBuild UP-TO-DATE
+> Task :ui-driver:preDebugBuild UP-TO-DATE
+> Task :ui-driver:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :ui-driver:javaPreCompileDebug UP-TO-DATE
+> Task :ui-driver:checkDebugAarMetadata UP-TO-DATE
+> Task :ui-driver:generateDebugResValues UP-TO-DATE
+> Task :ui-driver:mapDebugSourceSetPaths UP-TO-DATE
+> Task :ui-driver:generateDebugResources UP-TO-DATE
+> Task :ui-driver:mergeDebugResources UP-TO-DATE
+> Task :ui-driver:packageDebugResources UP-TO-DATE
+> Task :ui-driver:parseDebugLocalResources UP-TO-DATE
+> Task :ui-driver:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :ui-driver:extractDeepLinksDebug UP-TO-DATE
+> Task :ui-driver:processDebugMainManifest
+> Task :ui-driver:processDebugManifest
+> Task :ui-driver:mergeDebugShaders UP-TO-DATE
+> Task :ui-driver:compileDebugShaders NO-SOURCE
+> Task :ui-driver:generateDebugAssets UP-TO-DATE
+> Task :ui-driver:mergeDebugAssets UP-TO-DATE
+> Task :ui-driver:processDebugManifestForPackage
+> Task :ui-driver:compressDebugAssets UP-TO-DATE
+> Task :ui-driver:desugarDebugFileDependencies UP-TO-DATE
+> Task :ui-driver:processDebugJavaRes NO-SOURCE
+> Task :ui-driver:mergeDebugJavaResource UP-TO-DATE
+> Task :ui-driver:checkDebugDuplicateClasses UP-TO-DATE
+> Task :ui-driver:mergeExtDexDebug UP-TO-DATE
+> Task :ui-driver:mergeLibDexDebug UP-TO-DATE
+> Task :ui-driver:mergeDebugJniLibFolders UP-TO-DATE
+> Task :ui-driver:mergeDebugNativeLibs NO-SOURCE
+> Task :ui-driver:stripDebugDebugSymbols NO-SOURCE
+> Task :ui-driver:validateSigningDebug UP-TO-DATE
+> Task :ui-driver:writeDebugAppMetadata UP-TO-DATE
+> Task :ui-driver:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :ui-driver:preDebugAndroidTestBuild SKIPPED
+> Task :ui-driver:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :ui-driver:extractProguardFiles UP-TO-DATE
+> Task :ui-driver:preDebugUnitTestBuild UP-TO-DATE
+> Task :ui-driver:processDebugResources
+> Task :ui-driver:compileDebugJavaWithJavac UP-TO-DATE
+> Task :ui-driver:dexBuilderDebug UP-TO-DATE
+> Task :ui-driver:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :ui-driver:mergeProjectDexDebug UP-TO-DATE
+> Task :ui-driver:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :ui-driver:generateDebugAndroidTestLintModel
+> Task :ui-driver:generateDebugLintReportModel
+> Task :ui-driver:generateDebugUnitTestLintModel
+> Task :ui-driver:packageDebug
+> Task :ui-driver:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :ui-driver:assembleDebug
+> Task :ui-driver:lintAnalyzeDebugAndroidTest
+> Task :ui-driver:lintAnalyzeDebugUnitTest
+> Task :ui-driver:lintAnalyzeDebug
+> Task :ui-driver:lintReportDebug UP-TO-DATE
+> Task :ui-driver:lintDebug
+
+BUILD SUCCESSFUL in 17s
+43 actionable tasks: 12 executed, 31 up-to-date

@@ -1,0 +1,43 @@
+{
+  "request_id": 1070167395,
+  "run_id": "run-1793840867835",
+  "main_pid": 12294,
+  "ai_pid": 12318,
+  "events": {
+    "frame_callback": 0.0302,
+    "frame_converted": 27.2543,
+    "task_submit": 27.5781,
+    "ipc_receive": 29.0112,
+    "infer_start": 33.0395,
+    "infer_end": 59.7058,
+    "result_receive": 60.3676,
+    "ui_display": 61.5843
+  },
+  "stages": [
+    {
+      "label": "转换",
+      "start_ms": 0,
+      "end_ms": 27.2543
+    },
+    {
+      "label": "投递",
+      "start_ms": 27.2543,
+      "end_ms": 27.5781
+    },
+    {
+      "label": "服务接收与排队",
+      "start_ms": 27.5781,
+      "end_ms": 33.0395
+    },
+    {
+      "label": "模型流水线",
+      "start_ms": 33.0395,
+      "end_ms": 59.7058
+    },
+    {
+      "label": "结果返回与UI",
+      "start_ms": 59.7058,
+      "end_ms": 61.5843
+    }
+  ]
+}

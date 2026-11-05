@@ -1,0 +1,38 @@
+INSTRUMENTATION_STATUS: class=edu.swu.facelab.TemplateStoreTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+edu.swu.facelab.TemplateStoreTest:
+INSTRUMENTATION_STATUS: test=thirtyDenseTemplatesPersistAcrossReload
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=edu.swu.facelab.TemplateStoreTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Template file too large
+	at edu.swu.facelab.storage.TemplateStore.load(TemplateStore.java:99)
+	at edu.swu.facelab.TemplateStoreTest.thirtyDenseTemplatesPersistAcrossReload(TemplateStoreTest.java:34)
+
+INSTRUMENTATION_STATUS: stream=
+Error in thirtyDenseTemplatesPersistAcrossReload(edu.swu.facelab.TemplateStoreTest):
+java.lang.IllegalStateException: Template file too large
+	at edu.swu.facelab.storage.TemplateStore.load(TemplateStore.java:99)
+	at edu.swu.facelab.TemplateStoreTest.thirtyDenseTemplatesPersistAcrossReload(TemplateStoreTest.java:34)
+
+INSTRUMENTATION_STATUS: test=thirtyDenseTemplatesPersistAcrossReload
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1.595
+There was 1 failure:
+1) thirtyDenseTemplatesPersistAcrossReload(edu.swu.facelab.TemplateStoreTest)
+java.lang.IllegalStateException: Template file too large
+	at edu.swu.facelab.storage.TemplateStore.load(TemplateStore.java:99)
+	at edu.swu.facelab.TemplateStoreTest.thirtyDenseTemplatesPersistAcrossReload(TemplateStoreTest.java:34)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

@@ -2,7 +2,9 @@
 
 原生 Android 工程，完成前置摄像头采集、SCRFD 人脸检测、EdgeFace-XXS 特征提取、本地模板匹配和 MiniFASNetV2 活体分类。工程同时包含独立 `:ai` 服务、Messenger/Binder 通信、单进程对照、线程配置、Semaphore 限流、原始事件记录与统计脚本。
 
-当前交付范围是电脑端工程与安装包。`evidence/host/` 保存真实电脑预检结果。安卓真机未接入，前摄、旋转/镜像、活体场景、故障恢复和手机性能仍须连接设备后验证。报告与汇报文件清楚区分这些状态。
+FaceLab 已完成 Android 15 模拟器实际运行、深色青绿界面、注册删除、页面与生命周期、服务故障恢复和七配置三轮测量。当前演示版为1.2.1，性能记录对应1.2.0。`evidence/emulator/` 保存原始事件、截图、系统 Trace 和统计；`evidence/host/` 保存电脑模型预检。实体手机的真人、打印、屏幕攻击与手机性能按课程要求另行验收。
+
+本机可双击交付目录的 `打开安卓演示.cmd` 打开实际 Android 窗口。详细环境和复现方法见 [模拟器运行说明](docs/EMULATOR.md)。
 
 ## 快速使用
 
@@ -64,7 +66,7 @@ App先检测、裁剪/对齐，再计算活体和识别特征。为保证对照�
 
 ## 验证与实验
 
-`app/src/test/` 是纯Java关键逻辑测试，覆盖许可守恒、异常和重复归还、NMS、几何对齐、特征和活体连续帧判定。`app/src/androidTest/`包含Android模型和跨进程烟雾测试，需设备或模拟器执行，不能代替最终真机验收。
+`app/src/test/` 是纯Java关键逻辑测试，覆盖许可守恒、异常和重复归还、NMS、几何对齐、特征和活体连续帧判定。`app/src/androidTest/` 的8项测试已在Android模拟器执行通过，覆盖模型、Binder、异常后许可恢复、加密模板、公开图片和RGBA转换。完整记录在 `evidence/emulator/android-tests.txt`。
 
 ```powershell
 python -m unittest discover -s tools -p test_analysis.py -v
@@ -87,10 +89,14 @@ python tools/analyze_events.py evidence/device --output evidence/device-summary.
 
 普通Semaphore只在主进程内部管理许可。跨进程工作通过Binder协议协调，服务另有最多8项的有界队列。队列8是故意保留的排队对照，并非无限制生产模式。CameraX内部覆盖掉而未交付分析器的帧无法由应用精确计数。
 
-活体连续帧投票在无脸、多脸、超过1.5秒或人脸框明显变化时重置。该模型是单目RGB教学PAD，设备、光照和攻击材质会影响分数，不承担认证用途。手机CPU、PSS、功耗和误判率须按真机数据填写，当前未提供这些结果。
+活体连续帧投票在无脸、多脸、超过1.5秒或人脸框明显变化时重置。该模型是单目RGB教学PAD，设备、光照和攻击材质会影响分数，不承担认证用途。模拟器 CPU 与 PSS 数据位于 `evidence/emulator/`，真机功耗及场景误判率另按实体设备数据记录。
 
 ## 来源与许可
 
 见 `THIRD_PARTY_NOTICES.md` 和 `licenses/`。模型用于非商业课程研究：InsightFace模型仅限非商业研究，EdgeFace权重按CC BY-NC-SA 4.0使用，MiniFASNet相关工程按Apache 2.0。EdgeFace推理代码的BSD许可与权重许可分别保留。量化ONNX文件标明由官方FP32权重转换。
 
-本地Git提交记录实际实现阶段与辅助开发记录，没有虚构8周开发日期或手机实测结果。后续本人学习、设备测试和修订可继续提交到本仓库。
+本地 Git 记录工程实现、模拟器调试、测试与材料修订。后续学习及实体手机实验可继续提交。
+
+## 版本与性能记录
+
+v1.2.1 修复了30条稠密特征重载时超出旧文件大小限制的问题，读取上限为512 KiB，8项Android测试全部通过。21次性能对照和Perfetto记录对应 v1.2.0，其原APK保存在交付目录的 `验证工具/FaceLab-性能记录版本1.2.0.apk`。采集、模型、原生库与调度代码保持一致，具体源代码差异及两个APK哈希见 `evidence/emulator/version-map.json`。正常演示使用根目录的最新 `FaceLab-debug.apk`。

@@ -1,0 +1,53 @@
+{
+  "scope": "Final 1.2.1 UI regression captures; separate trace capture has its own process identifiers",
+  "source_log": "ui-checks-patch.log",
+  "public_fixture": "image_T1.jpg",
+  "test_label": "Fixture_A",
+  "pid_set": [
+    "2481",
+    "2505",
+    "3507",
+    "3815",
+    "3864"
+  ],
+  "landscape_dimensions": {
+    "width": 2400,
+    "height": 1080,
+    "detail": "Landscape screenshot dimensions asserted and numeric inference results observed"
+  },
+  "end_state": "template deleted",
+  "files": [
+    {
+      "file": "preview-unknown.png",
+      "sha256": "b196f3da70e4a0ae9f8610900cb93869f57ffda228d3838b7bce4f62fd9620de"
+    },
+    {
+      "file": "preview-enrolled.png",
+      "sha256": "a15d97fe0d1757015b8b7c9f4f001f9a5ef83068118577dac13b9401a4c9b93b"
+    },
+    {
+      "file": "enrollment-dialog.png",
+      "sha256": "59730456383e1c8b73bc1c2809e2edf238d4f960505b2eca40188057a634676d"
+    },
+    {
+      "file": "delete-confirm.png",
+      "sha256": "2d9cb95e40e2a976677425a4675470b7320a756f4d375d259bc78839167524fd"
+    },
+    {
+      "file": "preview-deleted.png",
+      "sha256": "e79be32913bb27359ebc84eeaf98ee52390b39cefd2e37bdc610ba4507eb8e70"
+    },
+    {
+      "file": "preview-landscape.png",
+      "sha256": "8580400dbdde747db44d2a6fa94bbb8589dd705efac1cb6558b58ac2df388569"
+    },
+    {
+      "file": "system-running.png",
+      "sha256": "019ac6cfc42faa4cc8455fb2fe03b6b33a5427b2aae5014d2c3ea49df4e492c7"
+    },
+    {
+      "file": "service-recovered.png",
+      "sha256": "c8c155e78a56eb3c3456120285bc5e72606d27ddc0167c4541bd7c1a350db456"
+    }
+  ]
+}

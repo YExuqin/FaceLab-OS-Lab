@@ -41,7 +41,7 @@ def main():
         if not 1 <= args.trace_seconds <= 60:
             parser.error("--trace-seconds must be 1..60")
         remote = "/data/misc/perfetto-traces/facelab.perfetto-trace"
-        adb("shell", "perfetto", "-o", remote, "-t", f"{args.trace_seconds}s", "sched", "freq", "idle", "am", "wm", "gfx", "view", "binder_driver")
+        adb("shell", "perfetto", "-o", remote, "-t", f"{args.trace_seconds}s", "-a", "edu.swu.facelab,edu.swu.facelab:ai", "sched", "freq", "idle", "am", "wm", "gfx", "view", "binder_driver")
         adb("pull", remote, str(args.output / "facelab.perfetto-trace"))
     print(f"Collected {count} app event files to {args.output.resolve()}")
 

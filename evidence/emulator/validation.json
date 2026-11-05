@@ -1,0 +1,19 @@
+{
+  "app_version": "1.2.1",
+  "apk_sha256": "8e7c51149099e7e2e58155461ac4486fc3b2a5104486ff3aa8c3fef60050bd5f",
+  "benchmark_app_version": "1.2.0",
+  "benchmark_apk_sha256": "0a502f7254b4eec9a6c6ba9eff5054e1cbd98b3ba97628695ba70cd9e0965af7",
+  "benchmark_apk": "\u9a8c\u8bc1\u5de5\u5177/FaceLab-\u6027\u80fd\u8bb0\u5f55\u7248\u672c1.2.0.apk",
+  "android_emulator_instrumentation_tests": 8,
+  "java_tests": 14,
+  "python_statistics_tests": 2,
+  "ui_flows": 7,
+  "complete_runs": 21,
+  "configurations": 7,
+  "repeats_each": 3,
+  "frames_total": 8644,
+  "request_errors": 0,
+  "max_log_loss": 0,
+  "trace": "facelab.perfetto-trace",
+  "scope": "Android emulator API35 x86_64; physical phone PAD and performance acceptance remains separate"
+}

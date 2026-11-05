@@ -1,0 +1,40 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.overridePathCheck=true' is experimental.
+The current default is 'false'.
+
+> Task :ui-driver:preBuild UP-TO-DATE
+> Task :ui-driver:preDebugBuild UP-TO-DATE
+> Task :ui-driver:checkDebugAarMetadata
+> Task :ui-driver:javaPreCompileDebug
+> Task :ui-driver:generateDebugResValues
+> Task :ui-driver:mapDebugSourceSetPaths
+> Task :ui-driver:generateDebugResources
+> Task :ui-driver:mergeDebugResources
+> Task :ui-driver:packageDebugResources
+> Task :ui-driver:createDebugCompatibleScreenManifests
+> Task :ui-driver:extractDeepLinksDebug
+> Task :ui-driver:parseDebugLocalResources
+> Task :ui-driver:processDebugMainManifest
+> Task :ui-driver:processDebugManifest
+> Task :ui-driver:preDebugAndroidTestBuild SKIPPED
+> Task :ui-driver:generateDebugAndroidTestResValues
+> Task :ui-driver:extractProguardFiles
+> Task :ui-driver:preDebugUnitTestBuild UP-TO-DATE
+> Task :ui-driver:processDebugManifestForPackage
+> Task :ui-driver:processDebugResources
+> Task :ui-driver:compileDebugJavaWithJavac
+> Task :ui-driver:bundleDebugClassesToCompileJar
+> Task :ui-driver:generateDebugLintReportModel
+> Task :ui-driver:generateDebugAndroidTestLintModel
+> Task :ui-driver:generateDebugUnitTestLintModel
+> Task :ui-driver:lintAnalyzeDebugAndroidTest
+> Task :ui-driver:lintAnalyzeDebugUnitTest
+> Task :ui-driver:lintAnalyzeDebug
+> Task :ui-driver:lintReportDebug
+> Task :ui-driver:lintDebug
+
+BUILD SUCCESSFUL in 16s
+26 actionable tasks: 26 executed

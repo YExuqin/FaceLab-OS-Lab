@@ -1,0 +1,33 @@
+{
+  "report": {
+    "sha256": "a657fd601dfd88393b5d85a376ac843d6faba012c84902ccfbc90bbfb16ddf96",
+    "pages_including_cover": 36,
+    "body_page_numbers": "1–35",
+    "figures": 8,
+    "code_blocks": 13,
+    "native_math_objects": 14,
+    "tables_including_cover": 20,
+    "live_toc": true,
+    "reference_parts_preserved": true
+  },
+  "presentation": {
+    "sha256": "2a4fe8a4056c2a8b243680c84809f112f398735addec76b7ce1ffc998b1053dc",
+    "slides": 20,
+    "editable_charts": 2,
+    "embedded_chart_workbooks": 2,
+    "editable_tables": 10,
+    "speaker_notes": 20,
+    "native_powerpoint_open_resize_save_reopen": "pass"
+  },
+  "apk": {
+    "version": "1.2.1",
+    "sha256": "8e7c51149099e7e2e58155461ac4486fc3b2a5104486ff3aa8c3fef60050bd5f"
+  },
+  "benchmark": {
+    "version": "1.2.0",
+    "sha256": "0a502f7254b4eec9a6c6ba9eff5054e1cbd98b3ba97628695ba70cd9e0965af7",
+    "complete_runs": 21,
+    "displayed_frames": 8644
+  },
+  "visual_review": "Final report body pages checked directly or matched pixel-for-pixel to reviewed renders; all new pages checked. All 20 slide layouts inspected, with final changed slides checked in native PowerPoint."
+}

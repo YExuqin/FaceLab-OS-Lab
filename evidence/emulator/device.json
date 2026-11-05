@@ -1,0 +1,16 @@
+{
+  "model": "Android SDK built for x86_64",
+  "manufacturer": "unknown",
+  "android_release": "15",
+  "sdk": "35",
+  "abis": "x86_64",
+  "fingerprint": "Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+  "serial": "emulator-5554",
+  "memory_mb": 4096,
+  "virtual_cpus": 4,
+  "gpu": "SwiftShader",
+  "acceleration": "WHPX",
+  "emulator": "37.2.13",
+  "camera_source": "public image_T1.jpg replay",
+  "app_version": "1.2.0"
+}

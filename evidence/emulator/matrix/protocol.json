@@ -1,0 +1,10 @@
+{
+  "apk_sha256": "0a502f7254b4eec9a6c6ba9eff5054e1cbd98b3ba97628695ba70cd9e0965af7",
+  "fixture_sha256": "f4455149f488f76205fdee5499ec5261d08ef6279a1cff7b778ea85405331e94",
+  "serial": "emulator-5554",
+  "warmup_seconds": 10,
+  "record_seconds": 30,
+  "repeats": 3,
+  "device": "Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys",
+  "scope": "Android emulator camera replay; not a physical PAD trial"
+}

@@ -8,8 +8,12 @@ local.properties
 tools/.cache/
 tools/.venv/
 tools/__pycache__/
+**/__pycache__/
 app/src/main/assets/models/*.onnx
 evidence/device/
+evidence/emulator-reproduction/
+evidence/emulator/matrix/events/
+evidence/emulator/*.perfetto-trace
 *.swp
 *.swo
 *~

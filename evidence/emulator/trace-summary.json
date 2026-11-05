@@ -1,0 +1,81 @@
+{
+  "duration_seconds": 11.999,
+  "app_slices": 306,
+  "sched_slices": 30645,
+  "binder_slices": 4325,
+  "application_slices": [
+    {
+      "name": "FaceLab.convert",
+      "count": "153",
+      "mean_ms": "23.445577"
+    },
+    {
+      "name": "FaceLab.infer",
+      "count": "153",
+      "mean_ms": "29.729616"
+    }
+  ],
+  "trace_file": "facelab.perfetto-trace",
+  "processor": "Perfetto v59.1",
+  "thread_states": [
+    {
+      "process": "edu.swu.facelab",
+      "thread": "edu.swu.facelab",
+      "tid": "17674",
+      "running_ms": "811.910200",
+      "runnable_ms": "1243.425100",
+      "sleeping_ms": "9591.135400"
+    },
+    {
+      "process": "edu.swu.facelab",
+      "thread": "camera-analysis",
+      "tid": "18028",
+      "running_ms": "3008.151400",
+      "runnable_ms": "1246.815700",
+      "sleeping_ms": "7370.056500"
+    },
+    {
+      "process": "edu.swu.facelab:ai",
+      "thread": ".swu.facelab:ai",
+      "tid": "17695",
+      "running_ms": "120.297600",
+      "runnable_ms": "120.876700",
+      "sleeping_ms": "11377.288000"
+    },
+    {
+      "process": "edu.swu.facelab:ai",
+      "thread": "ai-service",
+      "tid": "18496",
+      "running_ms": "2742.235700",
+      "runnable_ms": "2207.988100",
+      "sleeping_ms": "6670.437300"
+    },
+    {
+      "process": "edu.swu.facelab:ai",
+      "thread": "ai-service",
+      "tid": "18497",
+      "running_ms": "6669.886300",
+      "runnable_ms": "3585.758100",
+      "sleeping_ms": "1389.292300"
+    },
+    {
+      "process": "edu.swu.facelab:ai",
+      "thread": "ai-service",
+      "tid": "18498",
+      "running_ms": "6087.053200",
+      "runnable_ms": "3342.063600",
+      "sleeping_ms": "2195.778700"
+    },
+    {
+      "process": "edu.swu.facelab:ai",
+      "thread": "ai-service",
+      "tid": "18499",
+      "running_ms": "5931.074100",
+      "runnable_ms": "3477.597300",
+      "sleeping_ms": "2226.882600"
+    }
+  ],
+  "infer_tids": [
+    "18496"
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "file": "image_T1.jpg",
+    "url": "https://raw.githubusercontent.com/minivision-ai/Silent-Face-Anti-Spoofing/master/images/sample/image_T1.jpg",
+    "sha256": "f4455149f488f76205fdee5499ec5261d08ef6279a1cff7b778ea85405331e94",
+    "bytes": 74168,
+    "use": "public upstream sample replay; not a new physical live/attack capture"
+  },
+  {
+    "file": "image_F1.jpg",
+    "url": "https://raw.githubusercontent.com/minivision-ai/Silent-Face-Anti-Spoofing/master/images/sample/image_F1.jpg",
+    "sha256": "4b11b5d7a8a8e4a88f5f16a5426a0a7692e39e5bb45bb03b4ebe5e1606336860",
+    "bytes": 64962,
+    "use": "public upstream sample replay; not a new physical live/attack capture"
+  }
+]

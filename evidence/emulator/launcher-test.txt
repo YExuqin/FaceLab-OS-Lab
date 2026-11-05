@@ -1,0 +1,10 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=edu.swu.facelab/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: edu.swu.facelab/.ui.MainActivity
+TotalTime: 1256
+WaitTime: 1261
+Complete
+FaceLab已启动。当前前置相机使用公开样例回放，可直接操作界面。

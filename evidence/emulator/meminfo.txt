@@ -1,0 +1,49 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 1710618 Realtime: 1710618
+
+** MEMINFO in pid 17674 [edu.swu.facelab] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    22621    22504        0        0    26564    41708    34692     2934
+  Dalvik Heap     2850     2612        0        0    10280     7565     3783     3782
+ Dalvik Other     8286     2048        0        0    15124                           
+        Stack     1044     1044        0        0     1052                           
+       Ashmem       21        0        0        0      568                           
+    Other dev       14        0       12        0      324                           
+     .so mmap     3029      164        8        0    38008                           
+    .jar mmap     3435        0       20        0    44264                           
+    .apk mmap      356        8       52        0     2136                           
+    .ttf mmap      294        0      156        0      736                           
+    .dex mmap       25        0        0        0      860                           
+    .oat mmap       51        0        0        0     1596                           
+    .art mmap     8818     8088        0        0    29564                           
+   Other mmap     8837        4     4348        0    14924                           
+      Unknown     9161     9148        0        0     9988                           
+        TOTAL    68842    45620     4596        0   195988    49273    38475     6716
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    10700                          39844
+         Native Heap:    22504                          26564
+                Code:      576                         100216
+               Stack:     1044                           1052
+            Graphics:        0                              0
+       Private Other:    15392
+              System:    18626
+             Unknown:                                   28312
+ 
+           TOTAL PSS:    68842            TOTAL RSS:   195988      TOTAL SWAP (KB):        0
+ 
+ Objects
+               Views:       68         ViewRootImpl:        1
+         AppContexts:        5           Activities:        1
+              Assets:        8        AssetManagers:        0
+       Local Binders:       56        Proxy Binders:       60
+       Parcel memory:       11         Parcel count:       44
+    Death Recipients:        3             WebViews:        0
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0

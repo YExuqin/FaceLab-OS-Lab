@@ -1,0 +1,82 @@
+[
+  {
+    "output": "ui-overview",
+    "source": "preview-unknown.png",
+    "crop": [
+      0,
+      128,
+      1080,
+      2274
+    ]
+  },
+  {
+    "output": "ui-overview",
+    "source": "system-running.png",
+    "crop": [
+      0,
+      520,
+      1080,
+      1510
+    ]
+  },
+  {
+    "output": "ui-enrollment",
+    "source": "enrollment-dialog.png",
+    "crop": [
+      70,
+      760,
+      1010,
+      1570
+    ]
+  },
+  {
+    "output": "ui-enrollment",
+    "source": "preview-enrolled.png",
+    "crop": [
+      30,
+      1630,
+      1050,
+      2250
+    ]
+  },
+  {
+    "output": "presentation/preview-unknown.png",
+    "source": "preview-unknown.png",
+    "crop": [
+      0,
+      132,
+      1080,
+      2268
+    ]
+  },
+  {
+    "output": "presentation/preview-enrolled.png",
+    "source": "preview-enrolled.png",
+    "crop": [
+      0,
+      132,
+      1080,
+      2268
+    ]
+  },
+  {
+    "output": "presentation/enrollment-dialog.png",
+    "source": "enrollment-dialog.png",
+    "crop": [
+      0,
+      132,
+      1080,
+      2268
+    ]
+  },
+  {
+    "output": "presentation/delete-confirm.png",
+    "source": "delete-confirm.png",
+    "crop": [
+      0,
+      132,
+      1080,
+      2268
+    ]
+  }
+]

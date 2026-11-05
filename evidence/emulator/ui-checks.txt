@@ -1,0 +1,16 @@
+early_tab_camera_continues PASS
+C:\Users\Administrator\Documents\Codex\2026-10-27\d\work\os-comprehensive\mobile-validation\screenshots\system-running.png
+C:\Users\Administrator\Documents\Codex\2026-10-27\d\work\os-comprehensive\mobile-validation\screenshots\preview-unknown.png
+enrollment_requires_checkbox PASS
+C:\Users\Administrator\Documents\Codex\2026-10-27\d\work\os-comprehensive\mobile-validation\screenshots\enrollment-dialog.png
+C:\Users\Administrator\Documents\Codex\2026-10-27\d\work\os-comprehensive\mobile-validation\screenshots\preview-enrolled.png
+enroll_and_recognize_fixture PASS
+background_resume PASS
+C:\Users\Administrator\Documents\Codex\2026-10-27\d\work\os-comprehensive\mobile-validation\screenshots\preview-landscape.png
+landscape_layout PASS
+C:\Users\Administrator\Documents\Codex\2026-10-27\d\work\os-comprehensive\mobile-validation\screenshots\service-recovered.png
+ai_process_recovery PASS
+C:\Users\Administrator\Documents\Codex\2026-10-27\d\work\os-comprehensive\mobile-validation\screenshots\delete-confirm.png
+C:\Users\Administrator\Documents\Codex\2026-10-27\d\work\os-comprehensive\mobile-validation\screenshots\preview-deleted.png
+delete_persists_after_restart PASS
+UI_CHECKS_COMPLETE 7

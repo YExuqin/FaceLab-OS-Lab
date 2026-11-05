@@ -1,0 +1,52 @@
+[
+  {
+    "test": "early_tab_camera_continues",
+    "check": "PASS",
+    "detail": "UI PID 2481  /  AI PID 2505\n双进程已连接\ndual_t2_q1_d320_fp32\nUI: main · 分析: camera-analysis\nAI: ai-service · ORT intra=2\n许可 0/1 · 在途 1\n已处理 5 · 已丢弃 20 · 错误 0\nIPC 请求 5 · 传输估计 31.02 ms\n有效 FPS 5.9 · E2E 180.8 ms\nUI 回调间隔>32ms: 30/379",
+    "device_time": "2026-11-05T03:09:19+00:00"
+  },
+  {
+    "test": "enrollment_requires_checkbox",
+    "check": "PASS",
+    "detail": "Dialog remains open without checkbox",
+    "device_time": "2026-11-05T03:09:28+00:00"
+  },
+  {
+    "test": "enroll_and_recognize_fixture",
+    "check": "PASS",
+    "detail": "Public sample replay registered as Fixture_A; UI cosine and label visible",
+    "device_time": "2026-11-05T03:09:39+00:00"
+  },
+  {
+    "test": "background_resume",
+    "check": "PASS",
+    "detail": "Camera and identity resume after HOME",
+    "device_time": "2026-11-05T03:09:42+00:00"
+  },
+  {
+    "test": "landscape_layout",
+    "check": "PASS",
+    "detail": {
+      "width": 2400,
+      "height": 1080,
+      "detail": "Landscape screenshot dimensions asserted and numeric inference results observed"
+    },
+    "device_time": "2026-11-05T03:09:46+00:00"
+  },
+  {
+    "test": "ai_process_recovery",
+    "check": "PASS",
+    "detail": {
+      "old_ai_pid": "2505",
+      "new_ai_pid": "3507",
+      "observed_seconds": 6.078
+    },
+    "device_time": "2026-11-05T03:09:58+00:00"
+  },
+  {
+    "test": "delete_persists_after_restart",
+    "check": "PASS",
+    "detail": "Fixture_A removed and remains unknown after process restart",
+    "device_time": "2026-11-05T03:10:13+00:00"
+  }
+]
