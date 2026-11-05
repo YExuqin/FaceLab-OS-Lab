@@ -43,7 +43,7 @@ public final class FaceOverlay extends View {
     paint.setStrokeWidth(2 * getResources().getDisplayMetrics().density);
     paint.setTextSize(13 * getResources().getDisplayMetrics().scaledDensity);
     for (int i = 0; i + 14 < rows.length; i += 15) {
-      paint.setColor(Color.rgb(180, 255, 217));
+      paint.setColor(Color.rgb(168, 201, 255));
       paint.setStyle(Paint.Style.STROKE);
       float left = dx + (imageWidth - rows[i + 2]) * scale,
           top = dy + rows[i + 1] * scale,

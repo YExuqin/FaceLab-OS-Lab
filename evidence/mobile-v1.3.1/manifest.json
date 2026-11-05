@@ -1,0 +1,102 @@
+[
+  {
+    "file": "build.log",
+    "bytes": 3000,
+    "sha256": "4e3d6dfc5d7da8dd34046b6d2ed6cf901f2fc7bf398f239155dcfb1cfd584016"
+  },
+  {
+    "file": "contrast.json",
+    "bytes": 82,
+    "sha256": "1fdb9bd3e8265e71616eff9b2f296056ae47ac027e46fe91d2ae246dec29c5cc"
+  },
+  {
+    "file": "lint-results.xml",
+    "bytes": 86,
+    "sha256": "c7a2290ec2f47fc454842b002f672d72342d094edd15317604457fa9bd748c89"
+  },
+  {
+    "file": "palette-changes.json",
+    "bytes": 2189,
+    "sha256": "68d4f7a6d91c16cd3641d2ae8012d57dfb29896a28ee5a8cf0d1dd019088521c"
+  },
+  {
+    "file": "preview.png",
+    "bytes": 368734,
+    "sha256": "611a9e56c4761392b8620b40feda70cdb4a4b03ac203e30cdfb2b301be98b861"
+  },
+  {
+    "file": "render-comparison.json",
+    "bytes": 63,
+    "sha256": "fc2e12ec81055ef34b55afa48e1c7e6b7d1c0b7181079087cd8eed2a27e1c128"
+  },
+  {
+    "file": "screenshot-crops.json",
+    "bytes": 603,
+    "sha256": "6d6f4cc2ce26bf48c01b7cb15fdc89a44a01862632861caa7334bfe0b3ab29cb"
+  },
+  {
+    "file": "screenshots/delete-confirmation.png",
+    "bytes": 121544,
+    "sha256": "4bddcf7866d1e8e28c8b6c1a774c4a826113381984fcfa2ac4fd679680a27e94"
+  },
+  {
+    "file": "screenshots/enrollment.png",
+    "bytes": 695585,
+    "sha256": "1b85d21b34a0ba6de13f92ad2d650e789f5507fba111f9e2155946d414547e64"
+  },
+  {
+    "file": "screenshots/experiment.png",
+    "bytes": 197577,
+    "sha256": "9b6d5a7b5857b48c829eb7e88eb4f254d2990d8154a5d9bc2a839e2b7d50e4e7"
+  },
+  {
+    "file": "screenshots/final-preview.png",
+    "bytes": 823752,
+    "sha256": "6708c3e216af1ca6cd8c36e755fd182ef31d29ba9bd0f6175193a7862d6710d4"
+  },
+  {
+    "file": "screenshots/identities-empty.png",
+    "bytes": 119444,
+    "sha256": "00d4fe6f36e5b3c3f7686344563df1dc01b593907463230ce9d7777fe3eb564b"
+  },
+  {
+    "file": "screenshots/identities-populated.png",
+    "bytes": 100980,
+    "sha256": "9ae09ddb286e7a46655baea517ba07b2214e2212b4e7b8bbdc10fad0d25d0e3d"
+  },
+  {
+    "file": "screenshots/landscape.png",
+    "bytes": 586578,
+    "sha256": "becdf708aaf3268b116b5846259ac2f293ab7e7b1585b63e908c48fbcf8787e8"
+  },
+  {
+    "file": "screenshots/recognition-enrolled.png",
+    "bytes": 816326,
+    "sha256": "461561e0f483049c8235662187b10e06515dff4ec9b1982c159c972be4424043"
+  },
+  {
+    "file": "screenshots/recognition-landmarks.png",
+    "bytes": 826141,
+    "sha256": "8be55dc5656fe3284c1d94fcfa25defcb5ad439c04f54c85efdfd9bf576296a3"
+  },
+  {
+    "file": "screenshots/recognition-unknown.png",
+    "bytes": 823752,
+    "sha256": "6708c3e216af1ca6cd8c36e755fd182ef31d29ba9bd0f6175193a7862d6710d4"
+  },
+  {
+    "file": "validation.json",
+    "bytes": 654,
+    "sha256": "7f85575c9e9d61a57a4ff67035e18091fe1292cec445ce4c64a261b58506f6f2"
+  },
+  {
+    "file": "visual-checks.json",
+    "bytes": 453,
+    "sha256": "4c4dc582a372ffe72b4f6f262ae14bb0de574bcae58f70aa3c0d2396195de44f"
+  },
+  {
+    "file": "visual-checks.log",
+    "bytes": 14,
+    "sha256": "cb48a2d3da3fbf6a159f938e6d983fa121a5744af1da22a6f78cbb1759ed872e"
+  }
+]

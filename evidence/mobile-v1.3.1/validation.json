@@ -1,0 +1,17 @@
+{
+  "app_version": "1.3.1",
+  "apk_sha256": "7fed73072463cd429fd0ba97de4b0af7c907df0ae5c1c2f906a22fe40a9330cb",
+  "scope": "Color literals and version only, verified against previous Git source. No layout, business logic or model changes.",
+  "fresh_checks": {
+    "build": "PASS",
+    "lint_issues": 0,
+    "color_only_source_diff": "PASS",
+    "unchanged_models_and_native_libraries": 20,
+    "visual_and_enrollment_delete_smoke": "PASS",
+    "report_pages": 35,
+    "presentation_slides": 20
+  },
+  "prior_functional_tests": "../mobile-v1.3.0/validation.json",
+  "performance_data_version": "1.2.0",
+  "physical_device_tested": false
+}

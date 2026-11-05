@@ -14,7 +14,7 @@ public final class AppIcon extends View {
   private int color;
 
   public AppIcon(Context context) {
-    this(context, "scan", 0xFF167A68);
+    this(context, "scan", 0xFF315EDB);
   }
 
   public AppIcon(Context context, String kind, int color) {

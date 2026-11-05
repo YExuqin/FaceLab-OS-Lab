@@ -1,0 +1,14 @@
+{
+  "scope": "Color-only refresh. Real emulator capture and enrollment/delete smoke checks. Full core/native/lifecycle validation retained from 1.3.0.",
+  "app_version": "1.3.1",
+  "checks": [
+    "three_tabs",
+    "landmark_toggle",
+    "enrollment",
+    "identity_library",
+    "delete_confirmation",
+    "landscape"
+  ],
+  "check": "PASS",
+  "device": "Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys"
+}

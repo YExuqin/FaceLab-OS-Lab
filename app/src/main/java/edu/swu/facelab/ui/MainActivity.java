@@ -70,12 +70,12 @@ import java.util.concurrent.atomic.AtomicLong;
 // This course app intentionally has a Chinese UI and ASCII decimal configuration input.
 @android.annotation.SuppressLint("SetTextI18n")
 public final class MainActivity extends ComponentActivity {
-  private static final int BACKGROUND = 0xFFF5F7F6;
+  private static final int BACKGROUND = 0xFFF5F7FB;
   private static final int SURFACE = 0xFFFFFFFF;
-  private static final int TEXT = 0xFF182D2A;
-  private static final int MUTED = 0xFF73817D;
-  private static final int ACCENT = 0xFF167A68;
-  private static final int OUTLINE = 0xFFE3E9E6;
+  private static final int TEXT = 0xFF1C2940;
+  private static final int MUTED = 0xFF617089;
+  private static final int ACCENT = 0xFF315EDB;
+  private static final int OUTLINE = 0xFFE0E6EF;
   private final Handler main = new Handler(Looper.getMainLooper());
   private final ExecutorService analysis =
       Executors.newSingleThreadExecutor(r -> new Thread(r, "camera-analysis"));
@@ -207,7 +207,7 @@ public final class MainActivity extends ComponentActivity {
     LinearLayout privacy = row();
     privacy.setGravity(Gravity.CENTER_VERTICAL);
     privacy.setPadding(dp(10), dp(6), dp(10), dp(6));
-    privacy.setBackground(rounded(0xFFE7F1ED, 20, 0));
+    privacy.setBackground(rounded(0xFFE9EFFD, 20, 0));
     privacy.addView(
         new AppIcon(this, "shield", ACCENT), new LinearLayout.LayoutParams(dp(15), dp(15)));
     TextView privacyLabel = text(" 本机处理", 11, ACCENT, true);
@@ -226,7 +226,7 @@ public final class MainActivity extends ComponentActivity {
     guide.setPadding(dp(4), 0, 0, dp(12));
     cameraColumn.addView(guide);
     FrameLayout viewfinder = new FrameLayout(this);
-    viewfinder.setBackground(rounded(0xFF102A25, 28, 0));
+    viewfinder.setBackground(rounded(0xFF142239, 28, 0));
     viewfinder.setClipToOutline(true);
     cameraColumn.addView(viewfinder, new LinearLayout.LayoutParams(-1, 0, 1));
     previewPage.addView(
@@ -242,12 +242,12 @@ public final class MainActivity extends ComponentActivity {
     viewfinder.addView(overlay, new FrameLayout.LayoutParams(-1, -1));
     TextView cameraLabel = text("●  前置相机", 11, Color.WHITE, false);
     cameraLabel.setPadding(dp(12), dp(7), dp(12), dp(7));
-    cameraLabel.setBackground(rounded(0x99202D29, 20, 0));
+    cameraLabel.setBackground(rounded(0x99202B40, 20, 0));
     FrameLayout.LayoutParams cameraLabelLayout =
         new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.START);
     cameraLabelLayout.setMargins(dp(14), dp(14), 0, 0);
     viewfinder.addView(cameraLabel, cameraLabelLayout);
-    View landmarks = iconButton("scan", "显示关键点", Color.WHITE, 0x99202D29);
+    View landmarks = iconButton("scan", "显示关键点", Color.WHITE, 0x99202B40);
     FrameLayout.LayoutParams landmarkLayout =
         new FrameLayout.LayoutParams(dp(44), dp(44), Gravity.TOP | Gravity.END);
     landmarkLayout.setMargins(0, dp(8), dp(8), 0);
@@ -277,7 +277,7 @@ public final class MainActivity extends ComponentActivity {
     caption.addView(text("识别结果", 12, MUTED, false), new LinearLayout.LayoutParams(0, -2, 1));
     statusChip = text("等待画面", 11, MUTED, true);
     statusChip.setPadding(dp(10), dp(5), dp(10), dp(5));
-    statusChip.setBackground(rounded(0xFFE6ECE9, 16, 0));
+    statusChip.setBackground(rounded(0xFFE6EBF2, 16, 0));
     caption.addView(statusChip);
     result.addView(caption);
     identityText = text("准备识别", 27, TEXT, true);
@@ -314,10 +314,10 @@ public final class MainActivity extends ComponentActivity {
     identityContent.addView(identityList, new LinearLayout.LayoutParams(-1, 0, 1));
     LinearLayout privacyNote = row();
     privacyNote.setPadding(dp(16), dp(16), dp(16), dp(16));
-    privacyNote.setBackground(rounded(0xFFE8F0EC, 18, 0));
+    privacyNote.setBackground(rounded(0xFFEBF0FA, 18, 0));
     privacyNote.addView(
         new AppIcon(this, "shield", ACCENT), new LinearLayout.LayoutParams(dp(24), dp(24)));
-    TextView note = text("只保存加密特征，不保存照片。\n身份仅在本机使用，可随时删除。", 12, 0xFF49675E, false);
+    TextView note = text("只保存加密特征，不保存照片。\n身份仅在本机使用，可随时删除。", 12, 0xFF4B6184, false);
     LinearLayout.LayoutParams noteLp = new LinearLayout.LayoutParams(0, -2, 1);
     noteLp.setMargins(dp(12), 0, 0, 0);
     privacyNote.addView(note, noteLp);
@@ -345,7 +345,7 @@ public final class MainActivity extends ComponentActivity {
       item.setFocusable(true);
       item.setBackground(
           new RippleDrawable(
-              ColorStateList.valueOf(0x19167A68), rounded(Color.TRANSPARENT, 16, 0), null));
+              ColorStateList.valueOf(0x19315EDB), rounded(Color.TRANSPARENT, 16, 0), null));
       navIcons[i] = new AppIcon(this, icons[i], MUTED);
       item.addView(navIcons[i], new LinearLayout.LayoutParams(dp(24), dp(24)));
       navLabels[i] = text(labels[i], 11, MUTED, false);
@@ -364,19 +364,19 @@ public final class MainActivity extends ComponentActivity {
     systemPage.addView(text("观察运行状态，比较不同配置", 13, MUTED, false));
     LinearLayout performance = column();
     performance.setPadding(dp(20), dp(18), dp(20), dp(16));
-    performance.setBackground(rounded(0xFF153C33, 24, 0));
-    performance.addView(text("端到端时延", 12, 0xFFBED1CA, false));
+    performance.setBackground(rounded(0xFF142C55, 24, 0));
+    performance.addView(text("端到端时延", 12, 0xFFBAC9E1, false));
     e2eValue = text("— ms", 36, Color.WHITE, true);
     performance.addView(e2eValue);
     LinearLayout stats = row();
-    fpsValue = text("有效帧率  — FPS", 12, 0xFFD2E3DB, false);
-    queueValue = text("在途任务  0 / 1", 12, 0xFFD2E3DB, false);
+    fpsValue = text("有效帧率  — FPS", 12, 0xFFD4E0F4, false);
+    queueValue = text("在途任务  0 / 1", 12, 0xFFD4E0F4, false);
     stats.addView(fpsValue, new LinearLayout.LayoutParams(0, -2, 1));
     stats.addView(queueValue);
     performance.addView(stats);
     chart = new LatencyChart(this);
     performance.addView(chart, new LinearLayout.LayoutParams(-1, dp(66)));
-    performance.addView(text("最近 60 帧", 10, 0xFF9AB7AC, false));
+    performance.addView(text("最近 60 帧", 10, 0xFF9EAFCC, false));
     LinearLayout.LayoutParams panelLp = new LinearLayout.LayoutParams(-1, -2);
     panelLp.setMargins(0, dp(16), 0, dp(16));
     systemPage.addView(performance, panelLp);
@@ -506,7 +506,7 @@ public final class MainActivity extends ComponentActivity {
       empty.setGravity(Gravity.CENTER);
       empty.setPadding(dp(18), dp(48), dp(18), dp(48));
       FrameLayout illustration = new FrameLayout(this);
-      illustration.setBackground(rounded(0xFFE2EDE7, 56, 0));
+      illustration.setBackground(rounded(0xFFE5ECFC, 56, 0));
       illustration.addView(
           new AppIcon(this, "people", ACCENT),
           new FrameLayout.LayoutParams(dp(44), dp(44), Gravity.CENTER));
@@ -536,7 +536,7 @@ public final class MainActivity extends ComponentActivity {
                 ACCENT,
                 true);
         avatar.setGravity(Gravity.CENTER);
-        avatar.setBackground(rounded(0xFFE4F0EA, 16, 0));
+        avatar.setBackground(rounded(0xFFE6EEFF, 16, 0));
         item.addView(avatar, new LinearLayout.LayoutParams(dp(48), dp(48)));
         LinearLayout description = column();
         description.addView(text(name, 16, TEXT, true));
@@ -563,7 +563,7 @@ public final class MainActivity extends ComponentActivity {
     view.setClickable(true);
     view.setFocusable(true);
     view.setBackground(
-        new RippleDrawable(ColorStateList.valueOf(0x22167A68), rounded(fill, 24, 0), null));
+        new RippleDrawable(ColorStateList.valueOf(0x22315EDB), rounded(fill, 24, 0), null));
     view.addView(
         new AppIcon(this, icon, color),
         new FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER));
@@ -793,7 +793,7 @@ public final class MainActivity extends ComponentActivity {
       liveText.setText(liveStable ? (known ? "已匹配本机身份" : "录入身份，下次见面即可认出你") : "请保持正面，等待检测完成");
       statusChip.setText(liveStable ? "✓ 活体通过" : "检测中");
       statusChip.setTextColor(liveStable ? ACCENT : MUTED);
-      statusChip.setBackground(rounded(liveStable ? 0xFFE0EFE7 : 0xFFE6ECE9, 16, 0));
+      statusChip.setBackground(rounded(liveStable ? 0xFFE4ECFD : 0xFFE6EBF2, 16, 0));
       resultHint.setText(
           String.format(
               Locale.US,
@@ -808,7 +808,7 @@ public final class MainActivity extends ComponentActivity {
       liveText.setText(faces == 0 ? "请正视前置摄像头" : "请仅保留一张人脸后再录入或识别");
       statusChip.setText(faces == 0 ? "等待画面" : "多人入镜");
       statusChip.setTextColor(MUTED);
-      statusChip.setBackground(rounded(0xFFE6ECE9, 16, 0));
+      statusChip.setBackground(rounded(0xFFE6EBF2, 16, 0));
     }
     metricsText.setText(
         String.format(
@@ -875,7 +875,7 @@ public final class MainActivity extends ComponentActivity {
     if (statusChip != null) {
       statusChip.setText("等待画面");
       statusChip.setTextColor(MUTED);
-      statusChip.setBackground(rounded(0xFFE6ECE9, 16, 0));
+      statusChip.setBackground(rounded(0xFFE6EBF2, 16, 0));
     }
   }
 
@@ -886,7 +886,7 @@ public final class MainActivity extends ComponentActivity {
     body.setPadding(dp(24), dp(12), dp(24), dp(24));
     body.setBackground(rounded(SURFACE, 28, 0));
     View handle = new View(this);
-    handle.setBackground(rounded(0xFFD5DED9, 3, 0));
+    handle.setBackground(rounded(0xFFD5DDE9, 3, 0));
     LinearLayout.LayoutParams handleLp = new LinearLayout.LayoutParams(dp(32), dp(4));
     handleLp.gravity = Gravity.CENTER_HORIZONTAL;
     handleLp.bottomMargin = dp(12);
@@ -1289,7 +1289,7 @@ public final class MainActivity extends ComponentActivity {
   private void styleButton(Button button, boolean primary) {
     button.setBackground(
         new RippleDrawable(
-            ColorStateList.valueOf(0x3355DFC2), rounded(primary ? ACCENT : SURFACE, 16, 0), null));
+            ColorStateList.valueOf(0x33315EDB), rounded(primary ? ACCENT : SURFACE, 16, 0), null));
     button.setTextColor(primary ? Color.WHITE : TEXT);
   }
 

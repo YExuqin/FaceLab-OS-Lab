@@ -1,0 +1,42 @@
+[
+  {
+    "output": "ui-overview",
+    "source": "recognition-landmarks.png",
+    "crop": [
+      0,
+      128,
+      1080,
+      2274
+    ]
+  },
+  {
+    "output": "ui-overview",
+    "source": "experiment.png",
+    "crop": [
+      0,
+      128,
+      1080,
+      1375
+    ]
+  },
+  {
+    "output": "ui-enrollment",
+    "source": "enrollment.png",
+    "crop": [
+      0,
+      1395,
+      1080,
+      2274
+    ]
+  },
+  {
+    "output": "ui-enrollment",
+    "source": "recognition-enrolled.png",
+    "crop": [
+      30,
+      1600,
+      1050,
+      2075
+    ]
+  }
+]

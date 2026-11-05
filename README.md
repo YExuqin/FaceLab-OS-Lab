@@ -2,7 +2,7 @@
 
 原生 Android 工程，完成前置摄像头采集、SCRFD 人脸检测、EdgeFace-XXS 特征提取、本地模板匹配和 MiniFASNetV2 活体分类。工程同时包含独立 `:ai` 服务、Messenger/Binder 通信、单进程对照、线程配置、Semaphore 限流、原始事件记录与统计脚本。
 
-FaceLab 已完成 Android 15 模拟器实际运行、识别、身份、实验三页界面、注册删除、页面与生命周期、服务故障恢复和七配置三轮测量。当前演示版为1.3.0，性能记录对应1.2.0。`evidence/emulator/` 保存原始事件、截图、系统 Trace 和统计；`evidence/host/` 保存电脑模型预检。实体手机的真人、打印、屏幕攻击与手机性能按课程要求另行验收。
+FaceLab 已完成 Android 15 模拟器实际运行、识别、身份、实验三页界面、注册删除、页面与生命周期、服务故障恢复和七配置三轮测量。当前演示版为1.3.1，性能记录对应1.2.0。`evidence/emulator/` 保存原始事件、截图、系统 Trace 和统计；`evidence/host/` 保存电脑模型预检。实体手机的真人、打印、屏幕攻击与手机性能按课程要求另行验收。
 
 本机可双击交付目录的 `打开安卓演示.cmd` 打开实际 Android 窗口。详细环境和复现方法见 [模拟器运行说明](docs/EMULATOR.md)。
 
@@ -104,3 +104,5 @@ python tools/analyze_events.py evidence/device --output evidence/device-summary.
 ## 版本与性能记录
 
 v1.2.1 修复了30条稠密特征重载时超出旧文件大小限制的问题，读取上限为512 KiB，8项Android测试全部通过。21次性能对照和Perfetto记录对应 v1.2.0，其原APK保存在交付目录的 `验证工具/FaceLab-性能记录版本1.2.0.apk`。v1.2.0与v1.2.1的对应关系见 `evidence/emulator/version-map.json`。v1.3.0重新设计移动端界面，模型和原生库不变，单独的交互验证与版本映射在 `evidence/mobile-v1.3.0/`；旧性能数字不作为新版性能复测。正常演示使用根目录的最新 `FaceLab-debug.apk`。
+
+当前1.3.1仅更新蓝白配色和应用图标。新配色的实际运行截图、差异检查及构建结果在 `evidence/mobile-v1.3.1/`，功能与性能验证保留原版本归属。

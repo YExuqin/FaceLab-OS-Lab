@@ -1,6 +1,6 @@
 {
   "report": {
-    "sha256": "c65f029fa05a9498e58f4e59ce0eaec0c18d38867486a669bffa89d79b227849",
+    "sha256": "0155a5ccfdc719897ce03a9accc9d2027e3c776a458dc113d994b25362edbe6a",
     "pages_including_cover": 35,
     "body_page_numbers": "1–34",
     "figures": 8,
@@ -11,7 +11,7 @@
     "reference_parts_preserved": true
   },
   "presentation": {
-    "sha256": "48fb79c85006efcea37add83ce91a1c2cfeb24996e6f31e9f24269cde2740890",
+    "sha256": "1d9673b3f0d8e756fb161929a0522fc60496e68dd994a700f0a25e7e23993721",
     "slides": 20,
     "editable_charts": 2,
     "embedded_chart_workbooks": 2,
@@ -20,8 +20,8 @@
     "native_powerpoint_open_resize_save_reopen": "pass"
   },
   "apk": {
-    "version": "1.3.0",
-    "sha256": "3c539ce8786eccd7b658df31519212018145a42cf34fbc60f2e92a6b4b89d1cf"
+    "version": "1.3.1",
+    "sha256": "7fed73072463cd429fd0ba97de4b0af7c907df0ae5c1c2f906a22fe40a9330cb"
   },
   "benchmark": {
     "version": "1.2.0",
@@ -29,5 +29,5 @@
     "complete_runs": 21,
     "displayed_frames": 8644
   },
-  "visual_review": "Final 35-page report rendered and inspected. Pages 6, 22 and 35 inspected directly; other body areas matched reviewed render pixels. Native PowerPoint slides 4, 8, 9, 12 and 18 inspected; remaining 15 slide renders are byte-pixel identical to reviewed v7 layouts."
+  "visual_review": "Color-only refresh: report pages 8,19,21 and slides 4,8 rendered and inspected. Remaining 32 report pages and 18 slides match previously reviewed render pixels exactly."
 }
