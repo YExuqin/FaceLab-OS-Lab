@@ -101,7 +101,9 @@ public final class InferenceService extends Service {
                 byte[] jpeg = data.getByteArray("jpeg");
                 if (engine == null || jpeg == null || jpeg.length > 400_000)
                   throw new IllegalStateException("Invalid frame or models not ready");
-                Bundle result = engine.infer(jpeg, id, data.getLong("arrival_ns"));
+                Bundle result =
+                    engine.infer(
+                        jpeg, id, data.getLong("arrival_ns"), data.getInt("rotation", 0));
                 result.putLong("service_receive_ns", received);
                 result.putLong("send_ns", data.getLong("send_ns"));
                 send(reply, Protocol.RESULT, result);

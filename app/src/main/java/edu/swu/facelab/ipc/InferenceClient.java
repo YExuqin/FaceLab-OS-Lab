@@ -204,12 +204,12 @@ public final class InferenceClient implements AutoCloseable {
     return lease == null ? null : new Ticket(ids.incrementAndGet(), lease);
   }
 
-  public void submit(Ticket ticket, byte[] jpeg, long arrival, long sensorNs) {
+  public void submit(Ticket ticket, byte[] jpeg, long arrival, long sensorNs, int rotation) {
     if (closed || !ready) {
       ticket.close();
       return;
     }
-    Pending item = new Pending(ticket, jpeg, arrival);
+    Pending item = new Pending(ticket, jpeg, arrival, rotation);
     pending.put(ticket.id, item);
     main.postDelayed(item.timeout, 5000);
     log.event(
@@ -234,6 +234,7 @@ public final class InferenceClient implements AutoCloseable {
       Bundle b = new Bundle();
       b.putLong("request_id", ticket.id);
       b.putByteArray("jpeg", jpeg);
+      b.putInt("rotation", rotation);
       b.putLong("arrival_ns", arrival);
       b.putLong("send_ns", item.sent);
       b.putString("config", config.label());
@@ -357,6 +358,7 @@ public final class InferenceClient implements AutoCloseable {
   private final class Pending {
     final Ticket ticket;
     final byte[] jpeg;
+    final int rotation;
     final long arrival, sent = SystemClock.elapsedRealtimeNanos();
     final String captureRun = runId;
     volatile boolean started;
@@ -367,7 +369,7 @@ public final class InferenceClient implements AutoCloseable {
       started = true;
       if (!pending.containsKey(ticket.id)) return;
       try {
-        Bundle result = engine.infer(jpeg, ticket.id, arrival);
+        Bundle result = engine.infer(jpeg, ticket.id, arrival, rotation);
         main.post(() -> finishResult(this, result));
       } catch (Exception e) {
         main.post(() -> finishError(this, "推理失败: " + e.getMessage()));
@@ -390,10 +392,11 @@ public final class InferenceClient implements AutoCloseable {
       }
     }
 
-    Pending(Ticket ticket, byte[] jpeg, long arrival) {
+    Pending(Ticket ticket, byte[] jpeg, long arrival, int rotation) {
       this.ticket = ticket;
       this.jpeg = jpeg;
       this.arrival = arrival;
+      this.rotation = rotation;
     }
   }
 
