@@ -42,19 +42,39 @@ public class FixturePipelineTest {
           RunConfig config = new RunConfig(false, 2, 1, side, quantized, .65f, .8f);
           try (EventLog log = new EventLog(target, "fixture-test");
               FaceEngine engine = new FaceEngine(target, config, log)) {
-            Bundle result = engine.infer(input, 1, SystemClock.elapsedRealtimeNanos());
+            Bundle result = engine.infer(input, 1, SystemClock.elapsedRealtimeNanos(), 0);
             assertEquals(1, result.getInt("face_count"));
             float[] embedding = result.getFloatArray("embedding");
             assertNotNull(embedding);
             assertEquals(512, embedding.length);
             for (float value : embedding) assertTrue(Float.isFinite(value));
             assertTrue(result.getFloat("live_score") >= 0 && result.getFloat("live_score") <= 1);
+            // Ensemble contract: one near and one far crop score per face, averaged into live_score.
+            float[] crops = result.getFloatArray("pad_scores");
+            assertNotNull(crops);
+            assertEquals(2 * result.getInt("face_count"), crops.length);
+            float mean = 0;
+            for (float crop : crops) {
+              assertTrue(crop >= 0 && crop <= 1);
+              mean += crop / crops.length;
+            }
+            assertEquals(mean, result.getFloat("live_score"), .001f);
+            // Quality descriptors the app gates on: {face width px, focus, luma, contrast}.
+            float[] feats = result.getFloatArray("live_feats");
+            assertNotNull(feats);
+            assertEquals(4 * result.getInt("face_count"), feats.length);
+            assertTrue(feats[0] > 0 && feats[1] >= 0 && feats[2] > 0 && feats[3] >= 0);
             if (!quantized) reference = embedding;
             JSONObject row = new JSONObject();
             row.put("sample", file);
             row.put("config", config.label());
             row.put("faces", result.getInt("face_count"));
             row.put("live_score", result.getFloat("live_score"));
+            row.put("pad_near", crops[0]);
+            row.put("pad_far", crops[1]);
+            row.put("face_px", feats[0]);
+            row.put("focus", feats[1]);
+            row.put("luma", feats[2]);
             row.put("fp32_pair_cosine", Geometry.cosine(reference, embedding));
             row.put("detect_ms", result.getDouble("detect_ms"));
             row.put("pad_ms", result.getDouble("pad_ms"));

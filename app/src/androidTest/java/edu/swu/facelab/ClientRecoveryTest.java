@@ -54,7 +54,7 @@ public class ClientRecoveryTest {
         assertEquals("ready", replies.poll(30, TimeUnit.SECONDS));
         InferenceClient.Ticket bad = client.reserve();
         assertNotNull(bad);
-        client.submit(bad, new byte[] {1, 2, 3}, SystemClock.elapsedRealtimeNanos(), 0);
+        client.submit(bad, new byte[] {1, 2, 3}, SystemClock.elapsedRealtimeNanos(), 0, 0);
         Object error = replies.poll(10, TimeUnit.SECONDS);
         assertTrue(String.valueOf(error).startsWith("error:"));
         assertEquals(1, client.gate.available());
@@ -67,7 +67,7 @@ public class ClientRecoveryTest {
         bitmap.recycle();
         InferenceClient.Ticket valid = client.reserve();
         assertNotNull(valid);
-        client.submit(valid, bytes.toByteArray(), SystemClock.elapsedRealtimeNanos(), 0);
+        client.submit(valid, bytes.toByteArray(), SystemClock.elapsedRealtimeNanos(), 0, 0);
         Object result = replies.poll(10, TimeUnit.SECONDS);
         assertTrue(result instanceof Bundle);
         assertEquals(0, ((Bundle) result).getInt("face_count"));

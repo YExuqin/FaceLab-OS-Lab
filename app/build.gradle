@@ -3,12 +3,22 @@ plugins { id 'com.android.application' }
 android {
     namespace 'edu.swu.facelab'
     compileSdk 35
+    // One CPU architecture per APK. The universal debug build carries ONNX Runtime for four ABIs
+    // (75 MB of a 92 MB file), so installing over a phone link took minutes instead of seconds.
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'arm64-v8a', 'x86_64'
+            universalApk true
+        }
+    }
     defaultConfig {
         applicationId 'edu.swu.facelab'
         minSdk 26
         targetSdk 35
-        versionCode 6
-        versionName '1.3.1'
+        versionCode 7
+        versionName '1.4.0'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
     buildTypes {

@@ -76,7 +76,7 @@ public class DeviceSmokeTest {
     }
     try (EventLog log = new EventLog(context, "instrumentation");
         FaceEngine engine = new FaceEngine(context, RunConfig.defaults(), log)) {
-      Bundle result = engine.infer(black(), 123, android.os.SystemClock.elapsedRealtimeNanos());
+      Bundle result = engine.infer(black(), 123, android.os.SystemClock.elapsedRealtimeNanos(), 0);
       assertEquals(0, result.getInt("face_count"));
       assertTrue(result.getDouble("detect_ms") > 0);
       assertEquals(android.os.Process.myPid(), result.getInt("ai_pid"));
