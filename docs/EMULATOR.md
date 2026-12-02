@@ -21,7 +21,7 @@ Android 原生测试安装业务 APK 与 `app-debug-androidTest.apk`，运行：
 adb -s emulator-5554 shell am instrument -w -r edu.swu.facelab.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-当前1.3.0的8项Android测试覆盖四个 ONNX 资产执行、Messenger 独立服务进程、错误 JPEG 后许可恢复、RGBA 通道和步长、分阶段转换计时、模板加密/删除/篡改拒绝，以及公开图片的完整检测、PAD 和特征流水线。
+当前1.4.0的8项Android测试覆盖五个 ONNX 资产执行（含2.7倍与4.0倍两路活体模型）、Messenger 独立服务进程、错误 JPEG 后许可恢复、RGBA 通道和步长、分阶段转换计时、模板加密/删除/篡改拒绝，以及公开图片的完整检测、两路PAD和特征流水线。
 
 外部 UI 工具位于 `ui-driver` 模块。它是独立测试 APK，使用 Android 框架 `UiAutomation` 操作正在运行的 FaceLab，不会像每次重新启动目标测试进程那样改变应用状态。正式使用只需安装业务 APK。
 
