@@ -1153,7 +1153,9 @@ public final class MainActivity extends ComponentActivity {
         }
         if (verdict.state == LiveAggregator.ATTACK) attackCount++;
         if (verdict.state == LiveAggregator.ATTACK)
-          labels[i] = String.format(Locale.US, "攻击 %.2f", live);
+          // The overlay used to print the live probability next to the word attack, so a
+          // certain screen replay showed as attack 0.00. Show the attack confidence.
+          labels[i] = String.format(Locale.US, "攻击 %.2f", Math.max(0f, 1f - live));
         else if (verdict.state == LiveAggregator.POOR) labels[i] = "样本不足";
         else if (!stable) labels[i] = "确认中 " + Math.min(verdict.samples, 5) + "/5";
         else if (known) labels[i] = match.name + String.format(Locale.US, " %.2f", match.score);
@@ -1174,6 +1176,9 @@ public final class MainActivity extends ComponentActivity {
         } else if (firstVerdict != null && firstVerdict.state == LiveAggregator.POOR) {
           identityText.setText("无法判定");
           liveText.setText(poorHint(firstVerdict));
+        } else if (firstVerdict != null && firstVerdict.state == LiveAggregator.ATTACK) {
+          identityText.setText("判定：攻击");
+          liveText.setText("疑似打印照片或屏幕回放，请真人正对镜头");
         } else if (firstVerdict != null && firstVerdict.nearFarLimit()) {
           identityText.setText("活体确认中");
           liveText.setText("人物略远，靠近一点更稳");
@@ -1210,11 +1215,13 @@ public final class MainActivity extends ComponentActivity {
               ? "—"
               : String.format(
                   Locale.US, "%.2f/%.2f", firstVerdict.near, firstVerdict.far);
+      boolean attacking =
+          firstVerdict != null && firstVerdict.state == LiveAggregator.ATTACK;
       resultHint.setText(
           String.format(
               Locale.US,
-              "LIVE %.3f · 裁剪 %s · %s · COS %s",
-              latestLiveScore,
+              attacking ? "攻击 %.3f · 裁剪 %s · %s · COS %s" : "LIVE %.3f · 裁剪 %s · %s · COS %s",
+              attacking ? Math.max(0f, 1f - latestLiveScore) : latestLiveScore,
               crops,
               attackClassName(liveClasses == null || liveClasses.length == 0 ? 1 : liveClasses[0]),
               cosine < 0 ? "—" : String.format(Locale.US, "%.3f", cosine)));
