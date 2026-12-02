@@ -13,7 +13,7 @@
 
 ## 快速使用
 
-- 安装 `app-arm64-v8a-debug.apk`（手机）或 `app-x86_64-debug.apk`（模拟器）；要求 Android 8.0 / API 26 且具备前置摄像头。
+- 手机直接装 [FaceLab 1.4.0 调试版 APK](https://github.com/YExuqin/FaceLab-OS-Lab/releases/tag/v1.4.0)（模型已内置，离线运行）；模拟器用 `x86_64` 变体或按下方步骤自行构建。要求 Android 8.0 / API 26 且具备前置摄像头。
 - 入口是登录页：`admin / facelab2026`（演示口令，PBKDF2 本机校验，不是真实鉴权）。
 - 识别页放正脸即出框与判定；「身份」页注册/删除模板；「实验」页改配置、看时延、录 30 秒数据。
 - 自动化进入：`am start -n edu.swu.facelab/.ui.LoginActivity --ez admin_auto true`（仅 Debug 包生效）。
