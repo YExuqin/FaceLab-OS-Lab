@@ -88,19 +88,32 @@ def main():
     edge_path = ASSETS / "edgeface_xxs.onnx"
     torch.onnx.export(edge, edge_input, str(edge_path), input_names=["input"], output_names=["embedding"], opset_version=17, dynamo=False)
 
-    pad_source = fetch("pad/MiniFASNet.py", "https://raw.githubusercontent.com/minivision-ai/Silent-Face-Anti-Spoofing/master/src/model_lib/MiniFASNet.py")
-    fetch("pad/LICENSE", "https://raw.githubusercontent.com/minivision-ai/Silent-Face-Anti-Spoofing/master/LICENSE")
-    pad_weights = fetch("pad/2.7_80x80_MiniFASNetV2.pth", "https://raw.githubusercontent.com/minivision-ai/Silent-Face-Anti-Spoofing/master/resources/anti_spoof_models/2.7_80x80_MiniFASNetV2.pth")
+    pad_base = "https://raw.githubusercontent.com/minivision-ai/Silent-Face-Anti-Spoofing/master"
+    pad_source = fetch("pad/MiniFASNet.py", pad_base + "/src/model_lib/MiniFASNet.py")
+    fetch("pad/LICENSE", pad_base + "/LICENSE")
+    # The published check averages two context ratios; both are exported, one crop each.
+    pad_specs = (
+        ("2.7_80x80_MiniFASNetV2.pth", "MiniFASNetV2", "minifasnet_v2.onnx"),
+        ("4_0_0_80x80_MiniFASNetV1SE.pth", "MiniFASNetV1SE", "minifasnet_v1se.onnx"),
+    )
     spec = importlib.util.spec_from_file_location("minifas", pad_source)
     module = importlib.util.module_from_spec(spec)
+    sys.modules["minifas"] = module
     spec.loader.exec_module(module)
-    pad = module.MiniFASNetV2(conv6_kernel=(5, 5))
-    state = torch.load(pad_weights, map_location="cpu", weights_only=True)
-    pad.load_state_dict({key.removeprefix("module."): value for key, value in state.items()})
-    pad.eval()
-    pad_input = torch.rand(1, 3, 80, 80) * 255
-    pad_path = ASSETS / "minifasnet_v2.onnx"
-    torch.onnx.export(pad, pad_input, str(pad_path), input_names=["input"], output_names=["logits"], opset_version=17, dynamo=False)
+    pad_models = []
+    for weights_name, class_name, onnx_name in pad_specs:
+        pad_weights = fetch("pad/" + weights_name, pad_base + "/resources/anti_spoof_models/" + weights_name)
+        pad = getattr(module, class_name)(conv6_kernel=(5, 5))
+        state = torch.load(pad_weights, map_location="cpu", weights_only=True)
+        pad.load_state_dict({key.removeprefix("module."): value for key, value in state.items()})
+        pad.eval()
+        pad_input = torch.rand(1, 3, 80, 80) * 255
+        pad_path = ASSETS / onnx_name
+        torch.onnx.export(pad, pad_input, str(pad_path), input_names=["input"], output_names=["logits"], opset_version=17, dynamo=False)
+        pad_models.append((onnx_name.removesuffix(".onnx"), pad, pad_input, pad_path))
+    for source_name in ("anti_spoof_predict.py", "generate_patches.py", "utility.py"):
+        fetch("pad/" + source_name, pad_base + "/src/" + source_name)
+    fetch("pad/test.py", pad_base + "/test.py")
     # ONNX 1.17 shape-inference C++ file API does not handle every Unicode Windows path.
     with tempfile.TemporaryDirectory(prefix="facelab-quant-") as temporary:
         source, target = Path(temporary) / "edge.onnx", Path(temporary) / "edge_int8.onnx"
@@ -109,7 +122,11 @@ def main():
         shutil.copyfile(target, ASSETS / "edgeface_xxs_int8.onnx")
 
     tests = []
-    for label, model, sample, path in (("edgeface_xxs", edge, edge_input, edge_path), ("minifasnet_v2", pad, pad_input, pad_path)):
+    for label, model, sample, path in (
+        ("edgeface_xxs", edge, edge_input, edge_path),
+        ("minifasnet_v2", pad_models[0][1], pad_models[0][2], pad_models[0][3]),
+        ("minifasnet_v1se", pad_models[1][1], pad_models[1][2], pad_models[1][3]),
+    ):
         onnx.checker.check_model(str(path))
         session = ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
         actual = session.run(None, {session.get_inputs()[0].name: sample.numpy()})[0]
@@ -125,7 +142,12 @@ def main():
         outputs = session.run(None, {session.get_inputs()[0].name: sample})
         assert all(np.isfinite(value).all() for value in outputs)
         models.append({"file": path.name, "bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "input": [{"name": x.name, "shape": x.shape, "type": x.type} for x in session.get_inputs()], "outputs": [{"name": x.name, "shape": x.shape} for x in session.get_outputs()], "smoke_output_shapes": [list(x.shape) for x in outputs]})
-    result = {"schema": 1, "scope": "Windows CPU export and inference checks; not Android measurements", "torch": torch.__version__, "onnxruntime": ort.__version__, "edge_revision": EDGE_REV, "upstream": SOURCES, "models": models, "conversion_checks": tests, "contracts": {"scrfd": "RGB NCHW (pixel-127.5)/128, top-left letterbox 320 or 640; strides 8/16/32, 2 anchors", "edgeface": "aligned 112x112 RGB NCHW (pixel-127.5)/127.5; L2 normalize 512D output", "minifasnet": "2.7x context crop, 80x80 BGR NCHW, raw float 0..255, softmax class 1 = live"}}
+    result = {"schema": 1, "scope": "Windows CPU export and inference checks; not Android measurements", "torch": torch.__version__, "onnxruntime": ort.__version__, "edge_revision": EDGE_REV, "upstream": SOURCES, "models": models, "conversion_checks": tests, "contracts": {"scrfd": "RGB NCHW (pixel-127.5)/128, top-left letterbox 320 or 640; strides 8/16/32, 2 anchors", "edgeface": "aligned 112x112 RGB NCHW (pixel-127.5)/127.5; L2 normalize 512D output", "minifasnet": (
+            "Two-model ensemble, one crop each: 2.7x context crop -> MiniFASNetV2, 4.0x context "
+            "crop -> MiniFASNetV1SE; both 80x80 BGR NCHW raw float 0..255, softmax class 1 = live, "
+            "ensemble score = mean of the two live probabilities; crop boxes follow upstream "
+            "CropImage._get_new_box with clamping into the frame"
+        )}}
     MANIFEST.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     shutil.copyfile(MANIFEST, ASSETS / "manifest.json")
     print(json.dumps(result, ensure_ascii=False, indent=2), flush=True)

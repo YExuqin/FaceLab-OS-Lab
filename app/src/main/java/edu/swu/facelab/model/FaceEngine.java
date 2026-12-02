@@ -16,6 +16,7 @@ import android.os.Process;
 import android.os.SystemClock;
 import android.os.Trace;
 import edu.swu.facelab.core.Geometry;
+import edu.swu.facelab.core.PadFeatures;
 import edu.swu.facelab.core.RunConfig;
 import edu.swu.facelab.telemetry.EventLog;
 import java.io.ByteArrayOutputStream;
@@ -29,8 +30,12 @@ import java.util.Map;
 
 /** Three genuine ONNX sessions, confined to one AI executor. ORT uses N intra-op threads. */
 public final class FaceEngine implements AutoCloseable {
+  /** Bounds the per-frame budget: detection stays cheap, the two per-face models cost more. */
+  private static final int MAX_FACES = 4;
+
+  private static final int EMBEDDING_DIM = 512;
   private final OrtEnvironment environment = OrtEnvironment.getEnvironment();
-  private OrtSession detector, recognizer, pad;
+  private OrtSession detector, recognizer, padV2, padV1Se;
   private final RunConfig config;
   private final EventLog log;
   private final Object cancellationLock = new Object();
@@ -49,7 +54,14 @@ public final class FaceEngine implements AutoCloseable {
         detector = open(context, "scrfd_500m.onnx", options);
         recognizer =
             open(context, config.int8 ? "edgeface_xxs_int8.onnx" : "edgeface_xxs.onnx", options);
-        pad = open(context, "minifasnet_v2.onnx", options);
+        padV2 = open(context, "minifasnet_v2.onnx", options);
+        // The reference implementation averages a 2.7x and a 4.0x context model. A missing second
+        // asset degrades the check to the near model instead of taking the app down, and says so.
+        try {
+          padV1Se = open(context, "minifasnet_v1se.onnx", options);
+        } catch (IOException | OrtException missing) {
+          log.event("pad_degraded", 0, Map.of("reason", String.valueOf(missing.getMessage())));
+        }
       } catch (IOException | OrtException e) {
         close();
         throw e;
@@ -78,7 +90,7 @@ public final class FaceEngine implements AutoCloseable {
     }
   }
 
-  public Bundle infer(byte[] jpeg, long id, long arrival) throws OrtException {
+  public Bundle infer(byte[] jpeg, long id, long arrival, int rotation) throws OrtException {
     Trace.beginSection("FaceLab.infer");
     Bitmap bitmap = null;
     try {
@@ -88,47 +100,97 @@ public final class FaceEngine implements AutoCloseable {
       }
       long start = SystemClock.elapsedRealtimeNanos();
       log.event("infer_start", id, Map.of("arrival_ns", arrival, "config", config.label()));
-      bitmap = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.length);
-      if (bitmap == null) throw new IllegalArgumentException("Invalid camera frame");
+      Bitmap decoded = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.length);
+      if (decoded == null) throw new IllegalArgumentException("Invalid camera frame");
+      // Uprighting happens here so the capture side can hand over the native YUV frame untouched.
+      if (rotation % 360 == 0) {
+        bitmap = decoded;
+      } else {
+        Matrix upright = new Matrix();
+        upright.postRotate(rotation);
+        bitmap =
+            Bitmap.createBitmap(
+                decoded, 0, 0, decoded.getWidth(), decoded.getHeight(), upright, true);
+        if (bitmap != decoded) decoded.recycle();
+      }
       Bundle result = new Bundle();
       long t = SystemClock.elapsedRealtimeNanos();
       List<float[]> faces = detect(bitmap);
       long detEnd = SystemClock.elapsedRealtimeNanos();
       result.putDouble("detect_ms", (detEnd - t) / 1e6);
-      result.putInt("face_count", faces.size());
-      float[] flattened = new float[faces.size() * 15];
-      for (int i = 0; i < faces.size(); i++)
+      // Nearest subjects first: when a frame holds several faces the large boxes are the ones a
+      // reader expects to see identified, and the cap keeps one frame inside a bounded budget.
+      faces.sort((a, b) -> Float.compare(area(b), area(a)));
+      if (faces.size() > MAX_FACES) faces = new ArrayList<>(faces.subList(0, MAX_FACES));
+      int count = faces.size();
+      float[] flattened = new float[count * 15];
+      for (int i = 0; i < count; i++)
         System.arraycopy(faces.get(i), 0, flattened, i * 15, 15);
       result.putFloatArray("faces", flattened);
-      result.putFloat("live_score", -1);
+      result.putInt("face_count", count);
       result.putInt("width", bitmap.getWidth());
       result.putInt("height", bitmap.getHeight());
-      if (faces.size() == 1) {
-        float[] face = faces.get(0);
+      float[] liveScores = new float[count];
+      int[] liveClasses = new int[count];
+      float[] liveProbs = new float[count * 3];
+      float[] perCrop = new float[count * 2];
+      float[] quality = new float[count * 5];
+      float[] embeddings = new float[count * EMBEDDING_DIM];
+      double padMs = 0, recMs = 0;
+      for (int i = 0; i < count; i++) {
+        float[] face = faces.get(i);
         t = SystemClock.elapsedRealtimeNanos();
-        Bitmap context = padCrop(bitmap, face);
-        float score;
+        float[] nearProbs, farProbs = null;
+        Bitmap near = padCrop(bitmap, face, 2.7f);
         try {
-          score = Geometry.softmaxLive(run(pad, pixels(context, true, 0, 1), 80, 80));
+          nearProbs = Geometry.softmax3(run(padV2, pixels(near, true, 0, 1), 80, 80));
         } finally {
-          context.recycle();
+          near.recycle();
         }
-        result.putDouble("pad_ms", (SystemClock.elapsedRealtimeNanos() - t) / 1e6);
-        result.putFloat("live_score", score);
-        // Always extract one feature for controlled accuracy/latency comparisons. UI gates identity
-        // on PAD.
+        if (padV1Se != null) {
+          Bitmap far = padCrop(bitmap, face, 4f);
+          try {
+            farProbs = Geometry.softmax3(run(padV1Se, pixels(far, true, 0, 1), 80, 80));
+          } finally {
+            far.recycle();
+          }
+        }
+        padMs += (SystemClock.elapsedRealtimeNanos() - t) / 1e6;
+        // Both models score the same face at different context ratios; the mean is the ensemble.
+        float[] probabilities = farProbs == null ? nearProbs : average(nearProbs, farProbs);
+        liveScores[i] = probabilities[1];
+        liveClasses[i] = Geometry.argmax(probabilities);
+        System.arraycopy(probabilities, 0, liveProbs, i * 3, 3);
+        perCrop[i * 2] = nearProbs[1];
+        perCrop[i * 2 + 1] = farProbs == null ? nearProbs[1] : farProbs[1];
+        System.arraycopy(quality(bitmap, face), 0, quality, i * 5, 5);
+        // Always extract a feature per face so multi-face identity and the config comparisons use
+        // the same workload; the UI still gates identity on the PAD verdict.
         t = SystemClock.elapsedRealtimeNanos();
         Bitmap aligned = align(bitmap, Arrays.copyOfRange(face, 5, 15));
         try {
-          result.putFloatArray(
-              "embedding",
+          System.arraycopy(
               Geometry.normalize(
-                  run(recognizer, pixels(aligned, false, 127.5f, 127.5f), 112, 112)));
+                  run(recognizer, pixels(aligned, false, 127.5f, 127.5f), 112, 112)),
+              0,
+              embeddings,
+              i * EMBEDDING_DIM,
+              EMBEDDING_DIM);
         } finally {
           aligned.recycle();
         }
-        result.putDouble("recognize_ms", (SystemClock.elapsedRealtimeNanos() - t) / 1e6);
+        recMs += (SystemClock.elapsedRealtimeNanos() - t) / 1e6;
       }
+      result.putFloatArray("live_scores", liveScores);
+      result.putIntArray("live_classes", liveClasses);
+      result.putFloatArray("live_probs", liveProbs);
+      result.putFloatArray("pad_scores", perCrop);
+      result.putFloatArray("live_feats", quality);
+      result.putFloatArray("embeddings", embeddings);
+      result.putInt("embedding_dim", EMBEDDING_DIM);
+      result.putFloat("live_score", count > 0 ? liveScores[0] : -1);
+      result.putDouble("pad_ms", padMs);
+      result.putDouble("recognize_ms", recMs);
       result.putLong("infer_start_ns", start);
       result.putLong("infer_end_ns", SystemClock.elapsedRealtimeNanos());
       result.putLong("request_id", id);
@@ -241,40 +303,43 @@ public final class FaceEngine implements AutoCloseable {
     return out;
   }
 
-  private static Bitmap padCrop(Bitmap image, float[] face) {
-    // Official 2.7_80x80 model contract: context crop of original image, not aligned face.
-    float boxW = face[2] - face[0] + 1, boxH = face[3] - face[1] + 1;
-    float scale =
-        Math.min(2.7f, Math.min((image.getWidth() - 1) / boxW, (image.getHeight() - 1) / boxH));
-    float w = boxW * scale, h = boxH * scale, cx = face[0] + boxW / 2, cy = face[1] + boxH / 2;
-    float left = cx - w / 2, top = cy - h / 2, right = cx + w / 2, bottom = cy + h / 2;
-    if (left < 0) {
-      right -= left;
-      left = 0;
-    }
-    if (top < 0) {
-      bottom -= top;
-      top = 0;
-    }
-    if (right > image.getWidth() - 1) {
-      left -= right - image.getWidth() + 1;
-      right = image.getWidth() - 1;
-    }
-    if (bottom > image.getHeight() - 1) {
-      top -= bottom - image.getHeight() + 1;
-      bottom = image.getHeight() - 1;
-    }
-    int x = Math.max(0, (int) left), y = Math.max(0, (int) top);
-    Bitmap crop =
-        Bitmap.createBitmap(
-            image,
-            x,
-            y,
-            Math.max(1, Math.min(image.getWidth() - x, (int) right - x + 1)),
-            Math.max(1, Math.min(image.getHeight() - y, (int) bottom - y + 1)));
-    Bitmap out = Bitmap.createScaledBitmap(crop, 80, 80, true);
-    if (crop != out && crop != image) crop.recycle();
+  /** Native-resolution context patch: the model contract is an original-image crop, not an
+   * aligned face, and the quality gate must read pixels the resize has not invented detail in. */
+  private static Bitmap cropNative(Bitmap image, float[] face, float scaleLimit) {
+    int[] box = PadFeatures.cropBox(image.getWidth(), image.getHeight(), face, scaleLimit);
+    return Bitmap.createBitmap(image, box[0], box[1], box[2] - box[0] + 1, box[3] - box[1] + 1);
+  }
+
+  private static Bitmap padCrop(Bitmap image, float[] face, float scaleLimit) {
+    Bitmap crop = cropNative(image, face, scaleLimit);
+    Bitmap out = Bitmap.createScaledBitmap(crop, PadFeatures.PAD_SIZE, PadFeatures.PAD_SIZE, true);
+    if (out != crop) crop.recycle();
     return out;
+  }
+
+  private static float[] average(float[] a, float[] b) {
+    float[] mean = new float[a.length];
+    for (int i = 0; i < a.length; i++) mean[i] = (a[i] + b[i]) / 2f;
+    return mean;
+  }
+
+  /** {face width px, focus, luma, contrast, far-crop ratio}: what the quality gate decides on. */
+  private static float[] quality(Bitmap image, float[] face) {
+    Bitmap patch = cropNative(image, face, 2.7f);
+    try {
+      int width = patch.getWidth(), height = patch.getHeight();
+      int[] colors = new int[width * height];
+      patch.getPixels(colors, 0, width, 0, 0, width, height);
+      float[] measured = PadFeatures.quality(colors, width, height);
+      // How much of the intended 4.0x window survives clamping. A face that fills the frame leaves
+      // the far view with nearly the near view's picture, which is no evidence at all.
+      float boxW = Math.max(1f, face[2] - face[0]), boxH = Math.max(1f, face[3] - face[1]);
+      float farLimit =
+          Math.min(4f, Math.min((image.getWidth() - 1) / boxW, (image.getHeight() - 1) / boxH));
+      return new float[] {face[2] - face[0], measured[0], measured[1], measured[2], farLimit / 4f};
+    } finally {
+      patch.recycle();
+    }
   }
 
   private static float[] pixels(Bitmap image, boolean bgr, float mean, float divisor) {
@@ -293,6 +358,10 @@ public final class FaceEngine implements AutoCloseable {
 
   private static float clamp(float value, float lo, float hi) {
     return Math.max(lo, Math.min(hi, value));
+  }
+
+  private static float area(float[] face) {
+    return Math.max(0, face[2] - face[0]) * Math.max(0, face[3] - face[1]);
   }
 
   public void cancel() {
@@ -314,7 +383,7 @@ public final class FaceEngine implements AutoCloseable {
 
   @Override
   public void close() {
-    for (OrtSession session : new OrtSession[] {detector, recognizer, pad})
+    for (OrtSession session : new OrtSession[] {detector, recognizer, padV2, padV1Se})
       if (session != null)
         try {
           session.close();

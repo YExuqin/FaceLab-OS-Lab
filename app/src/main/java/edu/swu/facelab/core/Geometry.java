@@ -96,10 +96,23 @@ public final class Geometry {
   }
 
   public static float softmaxLive(float[] logits) {
+    return softmax3(logits)[1];
+  }
+
+  /** Three-class PAD distribution; index 1 is the live class of MiniFASNetV2. */
+  public static float[] softmax3(float[] logits) {
     if (logits.length != 3) throw new IllegalArgumentException("3 PAD classes");
     float max = Math.max(logits[0], Math.max(logits[1], logits[2]));
     double sum = 0;
     for (float x : logits) sum += Math.exp(x - max);
-    return (float) (Math.exp(logits[1] - max) / sum);
+    float[] out = new float[3];
+    for (int i = 0; i < 3; i++) out[i] = (float) (Math.exp(logits[i] - max) / sum);
+    return out;
+  }
+
+  public static int argmax(float[] values) {
+    int best = 0;
+    for (int i = 1; i < values.length; i++) if (values[i] > values[best]) best = i;
+    return best;
   }
 }
