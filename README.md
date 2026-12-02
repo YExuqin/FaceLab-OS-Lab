@@ -42,7 +42,7 @@ export JAVA_HOME=<JDK 17>
 
 ## 证据与文档
 
-- `evidence/device-pad/`：v1.4.0 真机画面（真人通过、屏幕回放误判样例、无法判定、实验页时延）
+- `evidence/device-pad/`：v1.4.0 真机画面（登录门、真人通过、攻击判定、身份模板、无法判定、实验页时延；另含一份阈值收紧前的误判样例）
 - `evidence/emulator/`、`evidence/mobile-v1.3.x/`：模拟器原始事件、截图与系统 Trace
 - `docs/`：架构、需求对照、实验协议、模拟器说明、报告源文件
 
