@@ -5,14 +5,22 @@ import android.view.MotionEvent;
 import android.view.VelocityTracker;
 import android.view.View;
 import android.view.ViewConfiguration;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
 /**
  * Three stacked, always-attached pages with a horizontal drag between neighbours. Pages keep their
  * state (the camera surface must stay bound), so an inactive page is parked one width to the side
  * instead of being removed from the hierarchy.
+ *
+ * <p>A touch that lands on a {@link HorizontalOwner} (the swipe-to-delete rows) belongs to that
+ * child: the pager must not turn it into a page change, which is exactly what used to happen when a
+ * user tried to swipe a template name away.
  */
 public final class SwipePager extends FrameLayout {
+  /** A child that runs its own horizontal gesture and outranks the pager. */
+  public interface HorizontalOwner {}
+
   public interface Listener {
     void onPageSelected(int index);
   }
@@ -20,7 +28,7 @@ public final class SwipePager extends FrameLayout {
   private final int slop;
   private int current;
   private float downX, downY, lastX;
-  private boolean dragging;
+  private boolean dragging, blocked;
   private VelocityTracker tracker;
   private Listener listener;
 
@@ -87,11 +95,14 @@ public final class SwipePager extends FrameLayout {
         downY = event.getY();
         lastX = downX;
         dragging = false;
+        // Decide once, on the down event, whether the row under the finger owns the gesture.
+        blocked = ownsHorizontal(this, downX, downY);
         if (tracker != null) tracker.recycle();
         tracker = VelocityTracker.obtain();
         tracker.addMovement(event);
         break;
       case MotionEvent.ACTION_MOVE:
+        if (blocked) return false;
         float dx = event.getX() - downX, dy = event.getY() - downY;
         if (Math.abs(dx) > slop * 1.4f && Math.abs(dx) > Math.abs(dy) * 1.2f) {
           dragging = true;
@@ -161,5 +172,19 @@ public final class SwipePager extends FrameLayout {
       default:
         return true;
     }
+  }
+
+  /** True when the point lands on a child that handles its own horizontal drag. */
+  private static boolean ownsHorizontal(ViewGroup group, float x, float y) {
+    for (int i = group.getChildCount() - 1; i >= 0; i--) {
+      View child = group.getChildAt(i);
+      if (child.getVisibility() != View.VISIBLE) continue;
+      float px = x - child.getLeft() - child.getTranslationX() + child.getScrollX();
+      float py = y - child.getTop() - child.getTranslationY() + child.getScrollY();
+      if (px < 0f || py < 0f || px >= child.getWidth() || py >= child.getHeight()) continue;
+      if (child instanceof HorizontalOwner) return true;
+      if (child instanceof ViewGroup && ownsHorizontal((ViewGroup) child, px, py)) return true;
+    }
+    return false;
   }
 }

@@ -63,6 +63,7 @@ import edu.swu.facelab.ipc.InferenceClient;
 import edu.swu.facelab.storage.TemplateStore;
 import edu.swu.facelab.ui.widget.SegmentedControl;
 import edu.swu.facelab.ui.widget.SwipePager;
+import edu.swu.facelab.ui.widget.SwipeRow;
 import edu.swu.facelab.ui.widget.ThemePrefs;
 import edu.swu.facelab.ui.widget.Tokens;
 import edu.swu.facelab.telemetry.EventLog;
@@ -118,6 +119,7 @@ public final class MainActivity extends ComponentActivity {
   private Button permissionButton, recordButton;
   private LatencyChart chart;
   private LinearLayout identityList, configBody;
+  private SwipeRow openRow;
   private ScrollView identityPage, systemScroll;
   private TextView pageTitle, statusChip, resultHint, identityCount, e2eValue, fpsValue, queueValue;
   private Button enrollButton;
@@ -485,6 +487,7 @@ public final class MainActivity extends ComponentActivity {
 
   private void onPageChanged(int index) {
     selectedPage = index;
+    if (index != 1 && openRow != null) openRow.close(false);
     pageBack.setEnabled(index != 0);
     for (int i = 0; i < 3; i++) {
       boolean on = index == i;
@@ -741,6 +744,7 @@ public final class MainActivity extends ComponentActivity {
   private void refreshIdentities() {
     if (identityList == null) return;
     identityList.removeAllViews();
+    openRow = null;
     List<String> names = templates.names();
     identityCount.setText(Integer.toString(names.size()));
     if (names.isEmpty()) {
@@ -759,12 +763,12 @@ public final class MainActivity extends ComponentActivity {
       return;
     }
     for (String name : names) {
-      FrameLayout shell = new FrameLayout(this);
+      SwipeRow shell = new SwipeRow(this, dp(92));
       TextView wipe = text("删除", 12, ON_ACCENT, true);
       wipe.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
       wipe.setPadding(0, 0, dp(20), 0);
       wipe.setBackground(rounded(ALERT, 8, 0));
-      shell.addView(wipe, new FrameLayout.LayoutParams(-1, -1));
+      wipe.setContentDescription("删除 " + name);
 
       LinearLayout item = row();
       item.setGravity(Gravity.CENTER_VERTICAL);
@@ -782,43 +786,20 @@ public final class MainActivity extends ComponentActivity {
       item.addView(description, labelLp);
       TextView hint = mono("‹", 16, MUTED);
       item.addView(hint);
-      shell.addView(item, new FrameLayout.LayoutParams(-1, -1));
-      attachSwipe(shell, item, name);
+      shell.attach(wipe, item);
+      shell.setOnOpen(
+          row -> {
+            if (openRow != null && openRow != row) openRow.close(true);
+            openRow = row;
+          });
+      shell.setOnDelete(() -> confirmDelete(name));
       LinearLayout.LayoutParams itemLp = new LinearLayout.LayoutParams(-1, -2);
       itemLp.setMargins(0, 0, 0, dp(8));
       identityList.addView(shell, itemLp);
     }
-    TextView swipeHint = mono("左滑删除", 9, MUTED);
+    TextView swipeHint = mono("左滑一行可删除，再点「删除」确认", 9, MUTED);
     swipeHint.setPadding(0, dp(4), 0, 0);
     identityList.addView(swipeHint);
-  }
-
-  private void attachSwipe(View shell, View item, String name) {
-    final float[] down = new float[2];
-    shell.setOnTouchListener(
-        (v, event) -> {
-          switch (event.getActionMasked()) {
-            case android.view.MotionEvent.ACTION_DOWN:
-              down[0] = event.getRawX();
-              down[1] = event.getRawY();
-              return true;
-            case android.view.MotionEvent.ACTION_MOVE: {
-              float dx = event.getRawX() - down[0], dy = event.getRawY() - down[1];
-              if (Math.abs(dx) > Math.abs(dy))
-                item.setTranslationX(Math.max(-dp(92), Math.min(0, dx)));
-              return true;
-            }
-            case android.view.MotionEvent.ACTION_UP:
-            case android.view.MotionEvent.ACTION_CANCEL: {
-              boolean remove = item.getTranslationX() < -dp(56);
-              item.animate().translationX(0).setDuration(160).start();
-              if (remove) confirmDelete(name);
-              return true;
-            }
-            default:
-              return false;
-          }
-        });
   }
 
   private View iconButton(String icon, String description, int color, int fill) {

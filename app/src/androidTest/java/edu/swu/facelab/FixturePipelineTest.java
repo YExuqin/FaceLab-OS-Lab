@@ -15,6 +15,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.InputStream;
 import java.io.PrintWriter;
+import java.util.Arrays;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Test;
@@ -44,9 +45,11 @@ public class FixturePipelineTest {
               FaceEngine engine = new FaceEngine(target, config, log)) {
             Bundle result = engine.infer(input, 1, SystemClock.elapsedRealtimeNanos(), 0);
             assertEquals(1, result.getInt("face_count"));
-            float[] embedding = result.getFloatArray("embedding");
-            assertNotNull(embedding);
-            assertEquals(512, embedding.length);
+            // Multi-face contract: one 512-D vector per detected face.
+            float[] embeddings = result.getFloatArray("embeddings");
+            assertNotNull(embeddings);
+            assertEquals(512 * result.getInt("face_count"), embeddings.length);
+            float[] embedding = Arrays.copyOfRange(embeddings, 0, 512);
             for (float value : embedding) assertTrue(Float.isFinite(value));
             assertTrue(result.getFloat("live_score") >= 0 && result.getFloat("live_score") <= 1);
             // Ensemble contract: one near and one far crop score per face, averaged into live_score.
@@ -59,11 +62,13 @@ public class FixturePipelineTest {
               mean += crop / crops.length;
             }
             assertEquals(mean, result.getFloat("live_score"), .001f);
-            // Quality descriptors the app gates on: {face width px, focus, luma, contrast}.
+            // Quality descriptors the app gates on:
+            // {face width px, focus, luma, contrast, far-crop ratio}.
             float[] feats = result.getFloatArray("live_feats");
             assertNotNull(feats);
-            assertEquals(4 * result.getInt("face_count"), feats.length);
-            assertTrue(feats[0] > 0 && feats[1] >= 0 && feats[2] > 0 && feats[3] >= 0);
+            assertEquals(5 * result.getInt("face_count"), feats.length);
+            assertTrue(
+                feats[0] > 0 && feats[1] >= 0 && feats[2] > 0 && feats[3] >= 0 && feats[4] >= 0);
             if (!quantized) reference = embedding;
             JSONObject row = new JSONObject();
             row.put("sample", file);
